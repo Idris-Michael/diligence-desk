@@ -1,0 +1,58 @@
+# docker compose up -d     Postgres (pgvector) + Prefect server + API + Jaeger
+#
+# Needs POSTGRES_PASSWORD in .env (see .env.example); compose refuses to start without it.
+# Ollama and the Claude proxy stay on the host and are reached via host.docker.internal.
+name: diligence-desk
+
+x-pg-password: &pg-password ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+
+services:
+  db:
+    image: pgvector/pgvector:pg18
+    environment:
+      POSTGRES_USER: ddesk
+      POSTGRES_PASSWORD: *pg-password
+      POSTGRES_DB: ddesk
+    ports:
+      - "127.0.0.1:${DB_PORT:-5435}:5432"
+    volumes:
+      - db:/var/lib/postgresql
+      - ./infra/db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ddesk -d ddesk"]
+      interval: 2s
+      retries: 30
+
+  prefect:
+    image: prefecthq/prefect:3-latest
+    command: ["prefect", "server", "start", "--host", "0.0.0.0"]
+    environment:
+      PREFECT_SERVER_DATABASE_CONNECTION_URL: postgresql+asyncpg://ddesk:${POSTGRES_PASSWORD}@db:5432/prefect
+      PREFECT_UI_API_URL: http://127.0.0.1:4200/api
+    ports: ["127.0.0.1:4200:4200"]
+    depends_on:
+      db: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:4200/api/health', timeout=2)"]
+      interval: 10s
+      retries: 12
+      start_period: 30s
+
+  api:
+    build: .
+    image: diligence-desk:local
+    environment:
+      DATABASE_URL: postgresql+psycopg://ddesk:${POSTGRES_PASSWORD}@db:5432/ddesk
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports: ["127.0.0.1:${API_PORT:-8088}:8080"]
+    depends_on:
+      db: { condition: service_healthy }
+
+  jaeger:
+    image: jaegertracing/jaeger:2.11.0
+    ports: ["127.0.0.1:16686:16686"]  # UI; OTLP (4318) stays on the compose network
+
+volumes:
+  db:

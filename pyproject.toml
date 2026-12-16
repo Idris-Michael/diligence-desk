@@ -1,0 +1,68 @@
+[project]
+name = "diligence-desk"
+version = "0.1.0"
+description = "Due-diligence data-room assistant: typed clause extraction, cited answers, lawyer review queue."
+readme = "README.md"
+authors = [
+    { name = "Idris-Michael Bakare", email = "idris@severusconnects.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "alembic>=1.20.1",
+    "fastapi>=0.165.2",
+    "httpx>=0.29.0",
+    "opentelemetry-exporter-otlp-proto-http>=1.46.1",
+    "opentelemetry-instrumentation-fastapi>=0.67b1",
+    "opentelemetry-sdk>=1.46.1",
+    "pgvector>=0.5.1",
+    "prefect>=3.9.8",
+    "psycopg[binary]>=3.3.10",
+    "pydantic-ai-slim[openai]>=2.81.0",
+    "pydantic-settings>=2.16.4",
+    "sqlalchemy>=2.1.10",
+    "structlog>=26.1.0",
+    "uvicorn[standard]>=0.58.0",
+]
+
+[project.scripts]
+ddesk = "diligence_desk.cli:main"
+ddesk-api = "diligence_desk.api:main"
+
+[build-system]
+requires = ["uv_build>=0.11.24,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.5.0",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.7",
+    "testcontainers[postgres]>=4.15.0",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+extend-exclude = ["web"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = ["S101"]  # assert is how pytest checks
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106", "E501"]
+
+[tool.mypy]
+strict = true
+packages = ["diligence_desk"]
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["pgvector.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=diligence_desk --cov-report=term-missing --cov-fail-under=80"
+markers = ["integration: needs Docker (testcontainers Postgres)"]
