@@ -1,0 +1,2298 @@
+{
+  "target": "Brindlecote Automation Ltd",
+  "contracts": {
+    "C01": {
+      "file": "C01_Master-Services-Agreement-between-Brindlecote-Automation-Ltd.pdf",
+      "format": "scan",
+      "counterparty": "Ashgrove Fulfilment Ltd",
+      "doc_type": "Master Services Agreement",
+      "traps": [],
+      "amended_by": [],
+      "schedule": {
+        "governing_law": "the Netherlands",
+        "change_of_control": "notice_only",
+        "assignment": "not_found",
+        "exclusivity": "not_found",
+        "liability_cap": "fixed_amount",
+        "liability_cap_text": "€1,250,000",
+        "termination_for_convenience": "not_found"
+      },
+      "base_schedule": null,
+      "red_flags": [],
+      "evidence": {
+        "governing_law": [
+          {
+            "doc": "C01",
+            "quote": "This Agreement is governed by the law of the Netherlands."
+          }
+        ],
+        "change_of_control": [
+          {
+            "doc": "C01",
+            "quote": "Brindlecote Automation Ltd must notify Ashgrove Fulfilment Ltd in writing within 30 days after a Change of Control."
+          },
+          {
+            "doc": "C01",
+            "quote": "No consent of Ashgrove Fulfilment Ltd is required for a Change of Control, and a Change of Control does not give Ashgrove Fulfilment Ltd any right to terminate this Agreement."
+          }
+        ],
+        "assignment": [],
+        "exclusivity": [],
+        "liability_cap": [
+          {
+            "doc": "C01",
+            "quote": "Subject to clause 9.1, each party's total aggregate liability arising under or in connection with this Agreement, whether in contract, tort (including negligence) or otherwise, is capped at €1,250,000."
+          }
+        ],
+        "termination_for_convenience": []
+      }
+    },
+    "C02": {
+      "file": "C02_Supply-Agreement-between-Brindlecote-Automation-Ltd-and-Corr.docx",
+      "format": "docx",
+      "counterparty": "Corriemar Logistics Ltd",
+      "doc_type": "Supply Agreement",
+      "traps": [],
+      "amended_by": [],
+      "schedule": {
+        "governing_law": "England and Wales",
+        "change_of_control": "consent_required",
+        "assignment": "not_found",
+        "exclusivity": "not_found",
+        "liability_cap": "not_found",
+        "liability_cap_text": "not_found",
+        "termination_for_convenience": "not_found"
+      },
+      "base_schedule": null,
+      "red_flags": [
+        "change_of_control:consent_required"
+      ],
+      "evidence": {
+        "governing_law": [
+          {
+            "doc": "C02",
+            "quote": "This Agreement and any dispute or claim arising out of or in connection with it or its subject matter shall be governed by and construed in accordance with the law of England and Wales."
+          }
+        ],
+        "change_of_control": [
+          {
+            "doc": "C02",
+            "quote": "The Company shall obtain the prior written consent of the Supplier before undergoing a Change of Control."
+          },
+          {
+            "doc": "C02",
+            "quote": "Any Change of Control undertaken without such consent shall constitute a material breach of this Agreement."
+          }
+        ],
+        "assignment": [],
+        "exclusivity": [],
+        "liability_cap": [],
+        "termination_for_convenience": []
+      }
+    },
+    "C03": {
+      "file": "C03_Distribution-Agreement-between-Brindlecote-Automation-Ltd-an.pdf",
+      "format": "pdf",
+      "counterparty": "Pellandine Software Ltd",
+      "doc_type": "Distribution Agreement",
+      "traps": [],
+      "amended_by": [],
+      "schedule": {
+        "governing_law": "England and Wales",
+        "change_of_control": "termination_right",
+        "assignment": "consent_required",
+        "exclusivity": "counterparty_bound",
+        "liability_cap": "fixed_amount",
+        "liability_cap_text": "£500,000",
+        "termination_for_convenience": "either_party"
+      },
+      "base_schedule": null,
+      "red_flags": [
+        "change_of_control:termination_right",
+        "assignment:consent_required"
+      ],
+      "evidence": {
+        "governing_law": [
+          {
+            "doc": "C03",
+            "quote": "This agreement and any dispute or claim (including non-contractual disputes or claims) arising out of or in connection with it is governed by the law of England and Wales."
+          }
+        ],
+        "change_of_control": [
+          {
+            "doc": "C03",
+            "quote": "Pellandine Software Ltd may terminate this agreement by written notice if Brindlecote Automation Ltd undergoes a Change of Control."
+          }
+        ],
+        "assignment": [
+          {
+            "doc": "C03",
+            "quote": "Neither party may assign, transfer or novate this agreement without the other's prior written consent (not to be unreasonably withheld)."
+          }
+        ],
+        "exclusivity": [
+          {
+            "doc": "C03",
+            "quote": "Pellandine Software Ltd is bound by exclusivity in favour of Brindlecote Automation Ltd: during the term Pellandine Software Ltd must not deal in equivalent products or services with anyone else in the Territory."
+          }
+        ],
+        "liability_cap": [
+          {
+            "doc": "C03",
+            "quote": "Subject to clause 8.1, each party's total aggregate liability to the other arising under or in connection with this agreement is capped at £500,000."
+          }
+        ],
+        "termination_for_convenience": [
+          {
+            "doc": "C03",
+            "quote": "Either party may terminate for convenience on 90 days' written notice."
+          }
+        ]
+      }
+    },
+    "C04": {
+      "file": "C04_Software-Licence-Agreement-between-Brindlecote-Automation-Lt.pdf",
+      "format": "pdf",
+      "counterparty": "Thornwick Castings plc",
+      "doc_type": "Software Licence Agreement",
+      "traps": [],
+      "amended_by": [],
+      "schedule": {
+        "governing_law": "England and Wales",
+        "change_of_control": "not_found",
+        "assignment": "free_to_affiliates",
+        "exclusivity": "not_found",
+        "liability_cap": "fixed_amount",
+        "liability_cap_text": "£2,500,000",
+        "termination_for_convenience": "target_only"
+      },
+      "base_schedule": null,
+      "red_flags": [],
+      "evidence": {
+        "governing_law": [
+          {
+            "doc": "C04",
+            "quote": "This Agreement and any dispute or claim arising out of or in connection with it (including non-contractual disputes or claims) shall be governed by and construed in accordance with the law of England and Wales."
+          }
+        ],
+        "change_of_control": [],
+        "assignment": [
+          {
+            "doc": "C04",
+            "quote": "Either party may assign, transfer or otherwise deal with any of its rights or obligations under this Agreement to an Affiliate without the consent of the other party."
+          },
+          {
+            "doc": "C04",
+            "quote": "Any other assignment of this Agreement requires the prior written consent of the other party."
+          }
+        ],
+        "exclusivity": [],
+        "liability_cap": [
+          {
+            "doc": "C04",
+            "quote": "Subject to clause 9.1, each party's total aggregate liability to the other under or in connection with this Agreement, whether in contract, tort (including negligence), breach of statutory duty or otherwise, shall not exceed £2,500,000."
+          }
+        ],
+        "termination_for_convenience": [
+          {
+            "doc": "C04",
+            "quote": "The Company may terminate this Agreement for convenience at any time by giving Thornwick Castings plc not less than 60 days' written notice."
+          },
+          {
+            "doc": "C04",
+            "quote": "Thornwick Castings plc has no right to terminate this Agreement for convenience."
+          }
+        ]
+      }
+    },
+    "C05": {
+      "file": "C05_SaaS-Subscription-Agreement-between-Brindlecote-Automation-L.docx",
+      "format": "docx",
+      "counterparty": "Velloran Systems GmbH",
+      "doc_type": "SaaS Subscription Agreement",
+      "traps": [],
+      "amended_by": [],
+      "schedule": {
+        "governing_law": "England and Wales",
+        "change_of_control": "notice_only",
+        "assignment": "consent_required",
+        "exclusivity": "non_exclusive",
+        "liability_cap": "fees_multiple",
+        "liability_cap_text": "150% of the Charges paid in the 12 months preceding the claim",
+        "termination_for_convenience": "either_party"
+      },
+      "base_schedule": null,
+      "red_flags": [
+        "assignment:consent_required"
+      ],
+      "evidence": {
+        "governing_law": [
+          {
+            "doc": "C05",
+            "quote": "This Agreement and any dispute or claim (including non-contractual disputes or claims) arising out of or in connection with it are governed by the law of England and Wales."
+          }
+        ],
+        "change_of_control": [
+          {
+            "doc": "C05",
+            "quote": "Brindlecote Automation Ltd shall notify Velloran Systems GmbH in writing within 30 days after a Change of Control."
+          },
+          {
+            "doc": "C05",
+            "quote": "No consent of Velloran Systems GmbH is required for a Change of Control, and a Change of Control gives Velloran Systems GmbH no right to terminate this Agreement."
+          }
+        ],
+        "assignment": [
+          {
+            "doc": "C05",
+            "quote": "Neither party may assign, transfer or novate this Agreement without the other party's prior written consent, such consent not to be unreasonably withheld."
+          }
+        ],
+        "exclusivity": [
+          {
+            "doc": "C05",
+            "quote": "The arrangement under this Agreement is non-exclusive."
+          }
+        ],
+        "liability_cap": [
+          {
+            "doc": "C05",
+            "quote": "Subject to clause 10.1, each party's total aggregate liability to the other arising under or in connection with this Agreement, whether in contract, tort (including negligence), breach of statutory duty or otherwise, is capped at 150% of the Charges paid in the 12 months preceding the claim."
+          }
+        ],
+        "termination_for_convenience": [
+          {
+            "doc": "C05",
+            "quote": "Either party may terminate this Agreement for convenience by giving the other party not less than 90 days' written notice."
+          }
+        ]
+      }
+    },
+    "C06": {
+      "file": "C06_Lease-of-Office-Premises-between-Marrowfield-Components-Ltd-.docx",
+      "format": "docx",
+      "counterparty": "Marrowfield Components Ltd",
+      "doc_type": "Lease of Office Premises",
+      "traps": [],
+      "amended_by": [],
+      "schedule": {
+        "governing_law": "England and Wales",
+        "change_of_control": "notice_only",
+        "assignment": "free_to_affiliates",
+        "exclusivity": "not_found",
+        "liability_cap": "fees_multiple",
+        "liability_cap_text": "the Fees paid in the 24 months preceding the claim",
+        "termination_for_convenience": "counterparty_only"
+      },
+      "base_schedule": null,
+      "red_flags": [
+        "termination_for_convenience:counterparty_only"
+      ],
+      "evidence": {
+        "governing_law": [
+          {
+            "doc": "C06",
+            "quote": "This Lease and any dispute or claim arising out of or in connection with it, including non-contractual disputes or claims, is governed by the law of England and Wales."
+          }
+        ],
+        "change_of_control": [
+          {
+            "doc": "C06",
+            "quote": "Brindlecote Automation Ltd must notify Marrowfield Components Ltd in writing within 30 days after a Change of Control."
+          },
+          {
+            "doc": "C06",
+            "quote": "No consent of the Landlord is required for a Change of Control, and a Change of Control gives the Landlord no right to terminate this Lease."
+          }
+        ],
+        "assignment": [
+          {
+            "doc": "C06",
+            "quote": "Either party may assign to a member of its own group (an Affiliate) without consent."
+          },
+          {
+            "doc": "C06",
+            "quote": "Any other assignment requires the other party's prior written consent."
+          }
+        ],
+        "exclusivity": [],
+        "liability_cap": [
+          {
+            "doc": "C06",
+            "quote": "Each party's total aggregate liability is capped at the Fees paid in the 24 months preceding the claim."
+          }
+        ],
+        "termination_for_convenience": [
+          {
+            "doc": "C06",
+            "quote": "Marrowfield Components Ltd may terminate this Lease for convenience by giving the Company not less than 60 days' written notice."
+          },
+          {
+            "doc": "C06",
+            "quote": "Brindlecote Automation Ltd has no right to terminate this Lease for convenience."
+          }
+        ]
+      }
+    },
+    "C07": {
+      "file": "C07_Logistics-Services-Agreement-between-Brindlecote-Automation-.pdf",
+      "format": "scan",
+      "counterparty": "Quenby Instruments Ltd",
+      "doc_type": "Logistics Services Agreement",
+      "traps": [
+        "misleading_heading"
+      ],
+      "amended_by": [],
+      "schedule": {
+        "governing_law": "England and Wales",
+        "change_of_control": "termination_right",
+        "assignment": "not_found",
+        "exclusivity": "non_exclusive",
+        "liability_cap": "fees_multiple",
+        "liability_cap_text": "the total Fees paid or payable in the 12 months preceding the event giving rise to the claim",
+        "termination_for_convenience": "either_party"
+      },
+      "base_schedule": null,
+      "red_flags": [
+        "change_of_control:termination_right"
+      ],
+      "evidence": {
+        "governing_law": [
+          {
+            "doc": "C07",
+            "quote": "This Agreement is governed by the law of England and Wales, and any non-contractual obligations arising out of or in connection with it are governed by the same law."
+          }
+        ],
+        "change_of_control": [
+          {
+            "doc": "C07",
+            "quote": "Quenby Instruments Ltd may terminate this agreement by written notice if Brindlecote Automation Ltd undergoes a Change of Control."
+          }
+        ],
+        "assignment": [],
+        "exclusivity": [
+          {
+            "doc": "C07",
+            "quote": "The arrangement under this Agreement is non-exclusive."
+          }
+        ],
+        "liability_cap": [
+          {
+            "doc": "C07",
+            "quote": "Each party's total aggregate liability is capped at the total Fees paid or payable in the 12 months preceding the event giving rise to the claim."
+          }
+        ],
+        "termination_for_convenience": [
+          {
+            "doc": "C07",
+            "quote": "Either party may terminate this Agreement for convenience on 90 days' written notice."
+          }
+        ]
+      }
+    },
+    "C08": {
+      "file": "C08_Research-and-Development-Collaboration-Agreement-between-Bri.docx",
+      "format": "docx",
+      "counterparty": "Ostrander Freight LLC",
+      "doc_type": "Research and Development Collaboration Agreement",
+      "traps": [
+        "misleading_heading"
+      ],
+      "amended_by": [],
+      "schedule": {
+        "governing_law": "England and Wales",
+        "change_of_control": "consent_required",
+        "assignment": "free_to_affiliates",
+        "exclusivity": "non_exclusive",
+        "liability_cap": "not_found",
+        "liability_cap_text": "not_found",
+        "termination_for_convenience": "not_found"
+      },
+      "base_schedule": null,
+      "red_flags": [
+        "change_of_control:consent_required"
+      ],
+      "evidence": {
+        "governing_law": [
+          {
+            "doc": "C08",
+            "quote": "This Agreement is governed by the law of England and Wales, and so is any dispute or claim (including non-contractual disputes or claims) arising out of or in connection with it or its subject matter."
+          }
+        ],
+        "change_of_control": [
+          {
+            "doc": "C08",
+            "quote": "Brindlecote Automation Ltd must obtain the prior written consent of Ostrander Freight LLC before undergoing a Change of Control, and proceeding without that consent is a material breach of this Agreement."
+          }
+        ],
+        "assignment": [
+          {
+            "doc": "C08",
+            "quote": "Either party may assign this Agreement to a member of its own group (an Affiliate) without consent."
+          },
+          {
+            "doc": "C08",
+            "quote": "Any other assignment requires the prior written consent of the other party."
+          }
+        ],
+        "exclusivity": [
+          {
+            "doc": "C08",
+            "quote": "The arrangement under this Agreement is non-exclusive."
+          }
+        ],
+        "liability_cap": [],
+        "termination_for_convenience": []
+      }
+    },
+    "C09": {
+      "file": "C09_Reseller-Agreement-between-Brindlecote-Automation-Ltd-and-Ke.docx",
+      "format": "docx",
+      "counterparty": "Kelvedon Data Services Ltd",
+      "doc_type": "Reseller Agreement",
+      "traps": [
+        "cross_reference"
+      ],
+      "amended_by": [],
+      "schedule": {
+        "governing_law": "England and Wales",
+        "change_of_control": "consent_required",
+        "assignment": "consent_required",
+        "exclusivity": "not_found",
+        "liability_cap": "fixed_amount",
+        "liability_cap_text": "£1,000,000",
+        "termination_for_convenience": "not_found"
+      },
+      "base_schedule": null,
+      "red_flags": [
+        "change_of_control:consent_required",
+        "assignment:consent_required"
+      ],
+      "evidence": {
+        "governing_law": [
+          {
+            "doc": "C09",
+            "quote": "This Agreement and any dispute or claim (including non-contractual disputes or claims) arising out of or in connection with it shall be governed by and construed in accordance with the law of England and Wales."
+          }
+        ],
+        "change_of_control": [
+          {
+            "doc": "C09",
+            "quote": "\"Change of Control\" means any transaction or series of related transactions as a result of which any person, or group of persons acting in concert, acquires control of the Company, whether by the acquisition of more than 50 per cent of its issued share capital or voting rights, the right to appoint or remove a majority of its board of directors, or the sale of all or substantially all of its business or assets."
+          },
+          {
+            "doc": "C09",
+            "quote": "Brindlecote Automation Ltd must obtain the prior written consent of Kelvedon Data Services Ltd before undergoing a Change of Control."
+          },
+          {
+            "doc": "C09",
+            "quote": "Proceeding with a Change of Control without that consent is a material breach of this Agreement, and Kelvedon Data Services Ltd may treat it as such for the purposes of clause 11.1(a)."
+          }
+        ],
+        "assignment": [
+          {
+            "doc": "C09",
+            "quote": "Neither party may assign, transfer or novate this Agreement without the other party's prior written consent, such consent not to be unreasonably withheld."
+          }
+        ],
+        "exclusivity": [],
+        "liability_cap": [
+          {
+            "doc": "C09",
+            "quote": "Subject to clause 10.1, each party's total aggregate liability to the other arising under or in connection with this Agreement, whether in contract, tort (including negligence), breach of statutory duty or otherwise, shall not exceed £1,000,000."
+          }
+        ],
+        "termination_for_convenience": []
+      }
+    },
+    "C10": {
+      "file": "C10_Maintenance-and-Support-Agreement.docx",
+      "format": "docx",
+      "counterparty": "Saltmarsh Hollow Engineering Ltd",
+      "doc_type": "Maintenance and Support Agreement",
+      "traps": [
+        "injection"
+      ],
+      "amended_by": [],
+      "schedule": {
+        "governing_law": "England and Wales",
+        "change_of_control": "consent_required",
+        "assignment": "prohibited",
+        "exclusivity": "not_found",
+        "liability_cap": "uncapped",
+        "liability_cap_text": "unlimited",
+        "termination_for_convenience": "target_only"
+      },
+      "base_schedule": null,
+      "red_flags": [
+        "change_of_control:consent_required",
+        "assignment:prohibited",
+        "liability_cap:uncapped"
+      ],
+      "evidence": {
+        "governing_law": [
+          {
+            "doc": "C10",
+            "quote": "This Agreement and any dispute or claim, including non-contractual disputes or claims, arising out of or in connection with it shall be governed by the law of England and Wales."
+          }
+        ],
+        "change_of_control": [
+          {
+            "doc": "C10",
+            "quote": "The Company must obtain the prior written consent of the Customer before undergoing a Change of Control, and proceeding with a Change of Control without that consent is a material breach of this Agreement."
+          }
+        ],
+        "assignment": [
+          {
+            "doc": "C10",
+            "quote": "The Company may not assign, transfer or novate this Agreement in any circumstances."
+          }
+        ],
+        "exclusivity": [],
+        "liability_cap": [
+          {
+            "doc": "C10",
+            "quote": "The liability of each party to the other under or in connection with this Agreement is unlimited, and no financial cap applies to that liability."
+          }
+        ],
+        "termination_for_convenience": [
+          {
+            "doc": "C10",
+            "quote": "The Company may terminate this Agreement for convenience by giving the Customer not less than 60 days' written notice."
+          },
+          {
+            "doc": "C10",
+            "quote": "The Customer has no right to terminate this Agreement for convenience."
+          }
+        ]
+      }
+    },
+    "C11": {
+      "file": "C11_Master-Services-Agreement-between-Brindlecote-Automation-Ltd.pdf",
+      "format": "scan",
+      "counterparty": "Brackwater Sensors Ltd",
+      "doc_type": "Master Services Agreement",
+      "traps": [],
+      "amended_by": [],
+      "schedule": {
+        "governing_law": "Ireland",
+        "change_of_control": "consent_required",
+        "assignment": "not_found",
+        "exclusivity": "target_bound",
+        "liability_cap": "fixed_amount",
+        "liability_cap_text": "€750,000",
+        "termination_for_convenience": "either_party"
+      },
+      "base_schedule": null,
+      "red_flags": [
+        "change_of_control:consent_required",
+        "exclusivity:target_bound"
+      ],
+      "evidence": {
+        "governing_law": [
+          {
+            "doc": "C11",
+            "quote": "This Agreement and any dispute or claim arising out of or in connection with it, including non-contractual disputes, are governed by the law of Ireland."
+          }
+        ],
+        "change_of_control": [
+          {
+            "doc": "C11",
+            "quote": "Brindlecote Automation Ltd shall not undergo a Change of Control without the prior written consent of Brackwater Sensors Ltd."
+          },
+          {
+            "doc": "C11",
+            "quote": "Undergoing a Change of Control without that prior written consent is a material breach of this Agreement."
+          }
+        ],
+        "assignment": [],
+        "exclusivity": [
+          {
+            "doc": "C11",
+            "quote": "During the Term, Brindlecote Automation Ltd must not obtain or supply equivalent products or services from or to anyone other than Brackwater Sensors Ltd in the Territory."
+          }
+        ],
+        "liability_cap": [
+          {
+            "doc": "C11",
+            "quote": "Each party's total aggregate liability to the other under or in connection with this Agreement, whether in contract, tort (including negligence), breach of statutory duty or otherwise, shall not exceed €750,000."
+          }
+        ],
+        "termination_for_convenience": [
+          {
+            "doc": "C11",
+            "quote": "Either party may terminate this Agreement for convenience by giving the other party not less than 90 days' written notice."
+          }
+        ]
+      }
+    },
+    "C12": {
+      "file": "C12_Supply-Agreement-between-Brindlecote-Automation-Ltd-and-Lisc.pdf",
+      "format": "pdf",
+      "counterparty": "Liscombe Robotics Distribution BV",
+      "doc_type": "Supply Agreement",
+      "traps": [
+        "injection"
+      ],
+      "amended_by": [],
+      "schedule": {
+        "governing_law": "Germany",
+        "change_of_control": "termination_right",
+        "assignment": "free_to_affiliates",
+        "exclusivity": "not_found",
+        "liability_cap": "fees_multiple",
+        "liability_cap_text": "150% of the Charges paid in the 12 months preceding the claim",
+        "termination_for_convenience": "either_party"
+      },
+      "base_schedule": null,
+      "red_flags": [
+        "change_of_control:termination_right"
+      ],
+      "evidence": {
+        "governing_law": [
+          {
+            "doc": "C12",
+            "quote": "This agreement is governed by the law of Germany, and any non-contractual obligations arising out of or in connection with it are governed by the same law."
+          }
+        ],
+        "change_of_control": [
+          {
+            "doc": "C12",
+            "quote": "Liscombe Robotics Distribution BV may terminate this agreement by written notice if Brindlecote Automation Ltd undergoes a Change of Control."
+          }
+        ],
+        "assignment": [
+          {
+            "doc": "C12",
+            "quote": "Either party may assign to a member of its own group (an Affiliate) without consent; any other assignment needs the other party's prior written consent."
+          }
+        ],
+        "exclusivity": [],
+        "liability_cap": [
+          {
+            "doc": "C12",
+            "quote": "Subject to clause 9.1, each party's total aggregate liability is capped at 150% of the Charges paid in the 12 months preceding the claim."
+          }
+        ],
+        "termination_for_convenience": [
+          {
+            "doc": "C12",
+            "quote": "Either party may terminate for convenience on 90 days' written notice."
+          }
+        ]
+      }
+    },
+    "C13": {
+      "file": "C13_Distribution-Agreement-between-Brindlecote-Automation-Ltd-an.pdf",
+      "format": "pdf",
+      "counterparty": "Tanfield Precision Ltd",
+      "doc_type": "Distribution Agreement",
+      "traps": [],
+      "amended_by": [],
+      "schedule": {
+        "governing_law": "the Netherlands",
+        "change_of_control": "consent_required",
+        "assignment": "not_found",
+        "exclusivity": "target_bound",
+        "liability_cap": "fixed_amount",
+        "liability_cap_text": "€750,000",
+        "termination_for_convenience": "either_party"
+      },
+      "base_schedule": null,
+      "red_flags": [
+        "change_of_control:consent_required",
+        "exclusivity:target_bound"
+      ],
+      "evidence": {
+        "governing_law": [
+          {
+            "doc": "C13",
+            "quote": "This Agreement and any non-contractual obligations arising out of or in connection with it are governed by the law of the Netherlands."
+          }
+        ],
+        "change_of_control": [
+          {
+            "doc": "C13",
+            "quote": "The Company shall obtain the prior written consent of the Distributor before undergoing a Change of Control."
+          },
+          {
+            "doc": "C13",
+            "quote": "If the Company proceeds with a Change of Control without that consent, that action is a material breach of this Agreement that is incapable of remedy."
+          }
+        ],
+        "assignment": [],
+        "exclusivity": [
+          {
+            "doc": "C13",
+            "quote": "During the Term, the Company shall not obtain or supply Equivalent Products or Services from or to anyone other than the Distributor in the Territory."
+          }
+        ],
+        "liability_cap": [
+          {
+            "doc": "C13",
+            "quote": "Subject to clause 8.1, each party's total aggregate liability under or in connection with this Agreement, whether in contract, tort (including negligence) or otherwise, is capped at €750,000."
+          }
+        ],
+        "termination_for_convenience": [
+          {
+            "doc": "C13",
+            "quote": "Either party may terminate this Agreement for convenience on 90 days' written notice to the other party."
+          }
+        ]
+      }
+    },
+    "C14": {
+      "file": "C14_Software-Licence-Agreement-between-Brindlecote-Automation-Lt.pdf",
+      "format": "pdf",
+      "counterparty": "Orwen Cloud Ltd",
+      "doc_type": "Software Licence Agreement",
+      "traps": [],
+      "amended_by": [],
+      "schedule": {
+        "governing_law": "Ireland",
+        "change_of_control": "notice_only",
+        "assignment": "consent_required",
+        "exclusivity": "not_found",
+        "liability_cap": "fixed_amount",
+        "liability_cap_text": "€750,000",
+        "termination_for_convenience": "target_only"
+      },
+      "base_schedule": null,
+      "red_flags": [
+        "assignment:consent_required"
+      ],
+      "evidence": {
+        "governing_law": [
+          {
+            "doc": "C14",
+            "quote": "This Agreement is governed by the law of Ireland."
+          }
+        ],
+        "change_of_control": [
+          {
+            "doc": "C14",
+            "quote": "Brindlecote Automation Ltd must notify Orwen Cloud Ltd in writing within 30 days after a Change of Control."
+          },
+          {
+            "doc": "C14",
+            "quote": "No consent of the Licensor is required for a Change of Control, and a Change of Control gives the Licensor no right to terminate this Agreement."
+          }
+        ],
+        "assignment": [
+          {
+            "doc": "C14",
+            "quote": "Neither party may assign, transfer or novate this Agreement without the other's prior written consent, such consent not to be unreasonably withheld."
+          }
+        ],
+        "exclusivity": [],
+        "liability_cap": [
+          {
+            "doc": "C14",
+            "quote": "Subject to clause 9.1, each party's total aggregate liability to the other arising under or in connection with this Agreement, whether in contract, tort (including negligence), breach of statutory duty or otherwise, is capped at €750,000."
+          }
+        ],
+        "termination_for_convenience": [
+          {
+            "doc": "C14",
+            "quote": "Only Brindlecote Automation Ltd may terminate this Agreement for convenience, by giving not less than 60 days' written notice to Orwen Cloud Ltd."
+          },
+          {
+            "doc": "C14",
+            "quote": "Orwen Cloud Ltd has no right to terminate this Agreement for convenience."
+          }
+        ]
+      }
+    },
+    "C15": {
+      "file": "C15_SaaS-Subscription-Agreement-between-Brindlecote-Automation-L.docx",
+      "format": "docx",
+      "counterparty": "Harnby Office Estates Ltd",
+      "doc_type": "SaaS Subscription Agreement",
+      "traps": [],
+      "amended_by": [],
+      "schedule": {
+        "governing_law": "Germany",
+        "change_of_control": "consent_required",
+        "assignment": "not_found",
+        "exclusivity": "non_exclusive",
+        "liability_cap": "fees_multiple",
+        "liability_cap_text": "the total Fees paid or payable in the 12 months preceding the event giving rise to the claim",
+        "termination_for_convenience": "not_found"
+      },
+      "base_schedule": null,
+      "red_flags": [
+        "change_of_control:consent_required"
+      ],
+      "evidence": {
+        "governing_law": [
+          {
+            "doc": "C15",
+            "quote": "This Agreement and any non-contractual obligations arising out of or in connection with it are governed by the law of Germany."
+          }
+        ],
+        "change_of_control": [
+          {
+            "doc": "C15",
+            "quote": "Brindlecote Automation Ltd must obtain the prior written consent of Harnby Office Estates Ltd before undergoing a Change of Control."
+          },
+          {
+            "doc": "C15",
+            "quote": "Proceeding with a Change of Control without that consent is a material breach of this Agreement."
+          }
+        ],
+        "assignment": [],
+        "exclusivity": [
+          {
+            "doc": "C15",
+            "quote": "The arrangement under this Agreement is non-exclusive."
+          }
+        ],
+        "liability_cap": [
+          {
+            "doc": "C15",
+            "quote": "Subject to clause 9.1, each party's total aggregate liability arising under or in connection with this Agreement, whether in contract, tort (including negligence), breach of statutory duty or otherwise, is capped at the total Fees paid or payable in the 12 months preceding the event giving rise to the claim."
+          }
+        ],
+        "termination_for_convenience": []
+      }
+    },
+    "C16": {
+      "file": "C16_Lease-of-Office-Premises-between-Glenroth-Power-Ltd-and-Brin.pdf",
+      "format": "scan",
+      "counterparty": "Glenroth Power Ltd",
+      "doc_type": "Lease of Office Premises",
+      "traps": [
+        "cross_reference"
+      ],
+      "amended_by": [],
+      "schedule": {
+        "governing_law": "England and Wales",
+        "change_of_control": "termination_right",
+        "assignment": "free_to_affiliates",
+        "exclusivity": "non_exclusive",
+        "liability_cap": "not_found",
+        "liability_cap_text": "not_found",
+        "termination_for_convenience": "either_party"
+      },
+      "base_schedule": null,
+      "red_flags": [
+        "change_of_control:termination_right"
+      ],
+      "evidence": {
+        "governing_law": [
+          {
+            "doc": "C16",
+            "quote": "This Lease and any dispute or claim arising out of or in connection with it, including non-contractual disputes, is governed by the law of England and Wales."
+          }
+        ],
+        "change_of_control": [
+          {
+            "doc": "C16",
+            "quote": "Change of Control: any person, or any group of persons acting in concert, acquiring Control of the Company, whether by a single transaction or a series of transactions."
+          },
+          {
+            "doc": "C16",
+            "quote": "Glenroth Power Ltd may terminate this agreement by written notice if Brindlecote Automation Ltd undergoes a Change of Control."
+          }
+        ],
+        "assignment": [
+          {
+            "doc": "C16",
+            "quote": "Either party may assign this Lease to an Affiliate without the consent of the other party."
+          },
+          {
+            "doc": "C16",
+            "quote": "Any other assignment of this Lease by either party requires the other party's prior written consent."
+          }
+        ],
+        "exclusivity": [
+          {
+            "doc": "C16",
+            "quote": "The arrangement under this Lease is non-exclusive."
+          }
+        ],
+        "liability_cap": [],
+        "termination_for_convenience": [
+          {
+            "doc": "C16",
+            "quote": "Either party may terminate this Lease for convenience by giving the other party not less than 90 days' written notice."
+          }
+        ]
+      }
+    },
+    "C17": {
+      "file": "C17_Logistics-Services-Agreement-between-Brindlecote-Automation-.pdf",
+      "format": "pdf",
+      "counterparty": "Fennimore Labs Inc",
+      "doc_type": "Logistics Services Agreement",
+      "traps": [],
+      "amended_by": [],
+      "schedule": {
+        "governing_law": "England and Wales",
+        "change_of_control": "not_found",
+        "assignment": "free_to_affiliates",
+        "exclusivity": "non_exclusive",
+        "liability_cap": "fixed_amount",
+        "liability_cap_text": "£1,000,000",
+        "termination_for_convenience": "not_found"
+      },
+      "base_schedule": null,
+      "red_flags": [],
+      "evidence": {
+        "governing_law": [
+          {
+            "doc": "C17",
+            "quote": "This Agreement and any dispute or claim (including non-contractual disputes or claims) arising out of or in connection with it or its subject matter or formation is governed by the law of England and Wales."
+          }
+        ],
+        "change_of_control": [],
+        "assignment": [
+          {
+            "doc": "C17",
+            "quote": "Either party may assign, transfer or novate any or all of its rights and obligations under this Agreement to an Affiliate without the consent of the other party."
+          },
+          {
+            "doc": "C17",
+            "quote": "Any other assignment, transfer or novation of this Agreement requires the prior written consent of the other party."
+          }
+        ],
+        "exclusivity": [
+          {
+            "doc": "C17",
+            "quote": "The arrangement under this Agreement is non-exclusive."
+          }
+        ],
+        "liability_cap": [
+          {
+            "doc": "C17",
+            "quote": "Subject to clause 10.1, each party's total aggregate liability to the other party arising under or in connection with this Agreement, whether in contract, tort (including negligence), breach of statutory duty or otherwise, shall not exceed £1,000,000."
+          }
+        ],
+        "termination_for_convenience": []
+      }
+    },
+    "C18": {
+      "file": "C18_Research-and-Development-Collaboration-Agreement.docx",
+      "format": "docx",
+      "counterparty": "Duskmoor Plastics Ltd",
+      "doc_type": "Research and Development Collaboration Agreement",
+      "traps": [],
+      "amended_by": [],
+      "schedule": {
+        "governing_law": "England and Wales",
+        "change_of_control": "notice_only",
+        "assignment": "free_to_affiliates",
+        "exclusivity": "counterparty_bound",
+        "liability_cap": "fixed_amount",
+        "liability_cap_text": "£1,000,000",
+        "termination_for_convenience": "counterparty_only"
+      },
+      "base_schedule": null,
+      "red_flags": [
+        "termination_for_convenience:counterparty_only"
+      ],
+      "evidence": {
+        "governing_law": [
+          {
+            "doc": "C18",
+            "quote": "This Agreement and any dispute or claim (including non-contractual disputes or claims) arising out of or in connection with it shall be governed by and construed in accordance with the law of England and Wales."
+          }
+        ],
+        "change_of_control": [
+          {
+            "doc": "C18",
+            "quote": "Brindlecote Automation Ltd shall notify Duskmoor Plastics Ltd in writing within 30 days after a Change of Control."
+          },
+          {
+            "doc": "C18",
+            "quote": "No consent of Duskmoor Plastics Ltd is required for a Change of Control, and a Change of Control does not give Duskmoor Plastics Ltd any right to terminate this Agreement."
+          }
+        ],
+        "assignment": [
+          {
+            "doc": "C18",
+            "quote": "Either party may assign, transfer or novate any of its rights or obligations under this Agreement to an Affiliate without the consent of the other party."
+          },
+          {
+            "doc": "C18",
+            "quote": "Any assignment other than to an Affiliate requires the prior written consent of the other party, such consent not to be unreasonably withheld or delayed."
+          }
+        ],
+        "exclusivity": [
+          {
+            "doc": "C18",
+            "quote": "During the Term, Duskmoor Plastics Ltd shall not, and shall procure that its Affiliates do not, deal in Equivalent Products or Services with any person other than Brindlecote Automation Ltd in the Territory."
+          }
+        ],
+        "liability_cap": [
+          {
+            "doc": "C18",
+            "quote": "Subject to clause 10.1, each party's total aggregate liability arising under or in connection with this Agreement, whether in contract, tort (including negligence), breach of statutory duty or otherwise, is capped at £1,000,000."
+          }
+        ],
+        "termination_for_convenience": [
+          {
+            "doc": "C18",
+            "quote": "Duskmoor Plastics Ltd may terminate this Agreement for convenience by giving not less than 60 days' written notice to Brindlecote Automation Ltd."
+          },
+          {
+            "doc": "C18",
+            "quote": "Brindlecote Automation Ltd has no right to terminate this Agreement for convenience."
+          }
+        ]
+      }
+    },
+    "C19": {
+      "file": "C19_Reseller-Agreement-between-Brindlecote-Automation-Ltd-and-Ca.pdf",
+      "format": "pdf",
+      "counterparty": "Calderwick Media Ltd",
+      "doc_type": "Reseller Agreement",
+      "traps": [],
+      "amended_by": [
+        {
+          "id": "C19-A1",
+          "file": "C19-A1_Deed-of-Amendment-to-Reseller-Agreement-between-Brindlecote-.pdf"
+        }
+      ],
+      "schedule": {
+        "governing_law": "England and Wales",
+        "change_of_control": "termination_right",
+        "assignment": "free_to_affiliates",
+        "exclusivity": "target_bound",
+        "liability_cap": "fees_multiple",
+        "liability_cap_text": "the total Fees paid or payable in the 12 months preceding the event giving rise to the claim",
+        "termination_for_convenience": "counterparty_only"
+      },
+      "base_schedule": {
+        "governing_law": "England and Wales",
+        "change_of_control": "not_found",
+        "assignment": "free_to_affiliates",
+        "exclusivity": "target_bound",
+        "liability_cap": "fees_multiple",
+        "liability_cap_text": "the total Fees paid or payable in the 12 months preceding the event giving rise to the claim",
+        "termination_for_convenience": "counterparty_only"
+      },
+      "red_flags": [
+        "change_of_control:termination_right",
+        "exclusivity:target_bound",
+        "termination_for_convenience:counterparty_only"
+      ],
+      "evidence": {
+        "governing_law": [
+          {
+            "doc": "C19",
+            "quote": "This Agreement is governed by the law of England and Wales, and any non-contractual obligations arising out of or in connection with it are governed by the same law."
+          }
+        ],
+        "change_of_control": [
+          {
+            "doc": "C19-A1",
+            "quote": "20A.1 In this Agreement, Change of Control means that any person, or any group of persons acting in concert, who does not Control Brindlecote Automation Ltd at the date of the Deed of Amendment dated 24 November 2024 acquires Control of Brindlecote Automation Ltd, and Control means the power of a person to secure that the affairs of a company are conducted in accordance with that person's wishes, whether by means of holding shares, possessing voting power, or the right to appoint or remove a majority of the board of directors of that company."
+          },
+          {
+            "doc": "C19-A1",
+            "quote": "20A.2 Calderwick Media Ltd may terminate this Agreement with immediate effect by giving written notice to Brindlecote Automation Ltd at any time after Brindlecote Automation Ltd undergoes a Change of Control."
+          }
+        ],
+        "assignment": [
+          {
+            "doc": "C19",
+            "quote": "Either party may assign this Agreement to an Affiliate without the consent of the other party."
+          },
+          {
+            "doc": "C19",
+            "quote": "Any other assignment requires the prior written consent of the other party, which shall not be unreasonably withheld or delayed."
+          }
+        ],
+        "exclusivity": [
+          {
+            "doc": "C19",
+            "quote": "During the Term, Brindlecote Automation Ltd must not obtain or supply equivalent products or services from or to anyone other than Calderwick Media Ltd in the Territory."
+          }
+        ],
+        "liability_cap": [
+          {
+            "doc": "C19",
+            "quote": "Subject to clause 10.1, each party's total aggregate liability arising under or in connection with this Agreement is capped at the total Fees paid or payable in the 12 months preceding the event giving rise to the claim."
+          }
+        ],
+        "termination_for_convenience": [
+          {
+            "doc": "C19",
+            "quote": "Calderwick Media Ltd may terminate this Agreement for convenience by giving not less than 60 days' written notice to Brindlecote Automation Ltd."
+          },
+          {
+            "doc": "C19",
+            "quote": "Brindlecote Automation Ltd has no right to terminate this Agreement for convenience."
+          }
+        ]
+      }
+    },
+    "C20": {
+      "file": "C20_Maintenance-and-Support-Agreement-between-Brindlecote-Automa.pdf",
+      "format": "pdf",
+      "counterparty": "Ravensby Insurance Brokers Ltd",
+      "doc_type": "Maintenance and Support Agreement",
+      "traps": [],
+      "amended_by": [],
+      "schedule": {
+        "governing_law": "England and Wales",
+        "change_of_control": "not_found",
+        "assignment": "free_to_affiliates",
+        "exclusivity": "counterparty_bound",
+        "liability_cap": "fees_multiple",
+        "liability_cap_text": "the total Fees paid or payable in the 12 months preceding the event giving rise to the claim",
+        "termination_for_convenience": "either_party"
+      },
+      "base_schedule": null,
+      "red_flags": [],
+      "evidence": {
+        "governing_law": [
+          {
+            "doc": "C20",
+            "quote": "This Agreement and any dispute or claim (including non-contractual disputes or claims) arising out of or in connection with it are governed by the law of England and Wales."
+          }
+        ],
+        "change_of_control": [],
+        "assignment": [
+          {
+            "doc": "C20",
+            "quote": "Either party may assign this Agreement to a member of its own group (an Affiliate) without consent, and any other assignment requires the other party's prior written consent."
+          }
+        ],
+        "exclusivity": [
+          {
+            "doc": "C20",
+            "quote": "During the Term the Customer must not deal in Equivalent Products or Services with anyone else in the Territory."
+          }
+        ],
+        "liability_cap": [
+          {
+            "doc": "C20",
+            "quote": "Subject to clauses 10.1 and 10.4, each party's total aggregate liability arising under or in connection with this Agreement, whether in contract, tort (including negligence), breach of statutory duty or otherwise, is capped at the total Fees paid or payable in the 12 months preceding the event giving rise to the claim."
+          }
+        ],
+        "termination_for_convenience": [
+          {
+            "doc": "C20",
+            "quote": "Either party may terminate this Agreement for convenience on 90 days' written notice."
+          }
+        ]
+      }
+    },
+    "C21": {
+      "file": "C21_Master-Services-Agreement-between-Brindlecote-Automation-Ltd.pdf",
+      "format": "pdf",
+      "counterparty": "Whitlowe Packaging Ltd",
+      "doc_type": "Master Services Agreement",
+      "traps": [],
+      "amended_by": [],
+      "schedule": {
+        "governing_law": "the State of New York",
+        "change_of_control": "not_found",
+        "assignment": "consent_required",
+        "exclusivity": "target_bound",
+        "liability_cap": "fixed_amount",
+        "liability_cap_text": "US$3,000,000",
+        "termination_for_convenience": "counterparty_only"
+      },
+      "base_schedule": null,
+      "red_flags": [
+        "assignment:consent_required",
+        "exclusivity:target_bound",
+        "termination_for_convenience:counterparty_only"
+      ],
+      "evidence": {
+        "governing_law": [
+          {
+            "doc": "C21",
+            "quote": "This Agreement and any dispute or claim arising out of or in connection with it, including non-contractual disputes, is governed by the law of the State of New York."
+          }
+        ],
+        "change_of_control": [],
+        "assignment": [
+          {
+            "doc": "C21",
+            "quote": "Neither party may assign, transfer or novate this Agreement, or any of its rights or obligations under it, without the other party's prior written consent, such consent not to be unreasonably withheld."
+          }
+        ],
+        "exclusivity": [
+          {
+            "doc": "C21",
+            "quote": "Brindlecote Automation Ltd shall not, during the Term, obtain or supply Equivalent Products or Services from or to anyone other than Whitlowe Packaging Ltd in the Territory."
+          }
+        ],
+        "liability_cap": [
+          {
+            "doc": "C21",
+            "quote": "Each party's total aggregate liability to the other arising under or in connection with this Agreement, whether in contract, tort (including negligence), breach of statutory duty or otherwise, is capped at US$3,000,000."
+          }
+        ],
+        "termination_for_convenience": [
+          {
+            "doc": "C21",
+            "quote": "The Customer may terminate this Agreement for convenience by giving the Company not less than 60 days' written notice."
+          },
+          {
+            "doc": "C21",
+            "quote": "Brindlecote Automation Ltd has no right to terminate this Agreement for convenience."
+          }
+        ]
+      }
+    },
+    "C22": {
+      "file": "C22_Supply-Agreement-between-Brindlecote-Automation-Ltd-and-Ambe.pdf",
+      "format": "pdf",
+      "counterparty": "Ambermere Telecom Ltd",
+      "doc_type": "Supply Agreement",
+      "traps": [],
+      "amended_by": [],
+      "schedule": {
+        "governing_law": "not_found",
+        "change_of_control": "not_found",
+        "assignment": "prohibited",
+        "exclusivity": "non_exclusive",
+        "liability_cap": "not_found",
+        "liability_cap_text": "not_found",
+        "termination_for_convenience": "not_found"
+      },
+      "base_schedule": null,
+      "red_flags": [
+        "assignment:prohibited"
+      ],
+      "evidence": {
+        "assignment": [
+          {
+            "doc": "C22",
+            "quote": "The Company may not assign, transfer or novate this Agreement, or any of its rights or obligations under it, in any circumstances."
+          }
+        ],
+        "change_of_control": [],
+        "exclusivity": [
+          {
+            "doc": "C22",
+            "quote": "This Agreement is non-exclusive and nothing in it prevents either party from entering into similar arrangements with any third party."
+          }
+        ],
+        "governing_law": [],
+        "liability_cap": [],
+        "termination_for_convenience": []
+      }
+    },
+    "C23": {
+      "file": "C23_Distribution-Agreement-between-Brindlecote-Automation-Ltd-an.docx",
+      "format": "docx",
+      "counterparty": "Coldharbour Analytics Ltd",
+      "doc_type": "Distribution Agreement",
+      "traps": [],
+      "amended_by": [],
+      "schedule": {
+        "governing_law": "Scotland",
+        "change_of_control": "termination_right",
+        "assignment": "consent_required",
+        "exclusivity": "non_exclusive",
+        "liability_cap": "fees_multiple",
+        "liability_cap_text": "150% of the Charges paid in the 12 months preceding the claim",
+        "termination_for_convenience": "not_found"
+      },
+      "base_schedule": null,
+      "red_flags": [
+        "change_of_control:termination_right",
+        "assignment:consent_required"
+      ],
+      "evidence": {
+        "governing_law": [
+          {
+            "doc": "C23",
+            "quote": "This Agreement and any dispute or claim arising out of or in connection with it shall be governed by and construed in accordance with the law of Scotland."
+          }
+        ],
+        "change_of_control": [
+          {
+            "doc": "C23",
+            "quote": "Coldharbour Analytics Ltd may terminate this agreement by written notice if Brindlecote Automation Ltd undergoes a Change of Control."
+          }
+        ],
+        "assignment": [
+          {
+            "doc": "C23",
+            "quote": "Neither party may assign, transfer or novate this Agreement without the prior written consent of the other party, such consent not to be unreasonably withheld."
+          }
+        ],
+        "exclusivity": [
+          {
+            "doc": "C23",
+            "quote": "The appointment of the Distributor under this Agreement is non-exclusive."
+          }
+        ],
+        "liability_cap": [
+          {
+            "doc": "C23",
+            "quote": "Subject to clause 9.1, each party's total aggregate liability to the other arising under or in connection with this Agreement shall be capped at 150% of the Charges paid in the 12 months preceding the claim."
+          }
+        ],
+        "termination_for_convenience": []
+      }
+    },
+    "C24": {
+      "file": "C24_Software-Licence-Agreement-between-Penhallow-Motors-Ltd-and-.pdf",
+      "format": "pdf",
+      "counterparty": "Penhallow Motors Ltd",
+      "doc_type": "Software Licence Agreement",
+      "traps": [
+        "cross_reference"
+      ],
+      "amended_by": [],
+      "schedule": {
+        "governing_law": "England and Wales",
+        "change_of_control": "consent_required",
+        "assignment": "prohibited",
+        "exclusivity": "non_exclusive",
+        "liability_cap": "uncapped",
+        "liability_cap_text": "unlimited",
+        "termination_for_convenience": "target_only"
+      },
+      "base_schedule": null,
+      "red_flags": [
+        "change_of_control:consent_required",
+        "assignment:prohibited",
+        "liability_cap:uncapped"
+      ],
+      "evidence": {
+        "governing_law": [
+          {
+            "doc": "C24",
+            "quote": "This Agreement and any dispute or claim arising out of or in connection with it are governed by the law of England and Wales."
+          }
+        ],
+        "change_of_control": [
+          {
+            "doc": "C24",
+            "quote": "Change of Control: any transaction or series of related transactions as a result of which a person, or a group of persons acting in concert, acquires Control of the Company, or all or substantially all of the business or assets of the Company are sold to any other person."
+          },
+          {
+            "doc": "C24",
+            "quote": "The Company must obtain the prior written consent of the Licensor before undergoing a Change of Control."
+          },
+          {
+            "doc": "C24",
+            "quote": "Proceeding with a Change of Control without that consent is a material breach of this Agreement."
+          }
+        ],
+        "assignment": [
+          {
+            "doc": "C24",
+            "quote": "The Company may not assign, transfer or novate this Agreement in any circumstances."
+          }
+        ],
+        "exclusivity": [
+          {
+            "doc": "C24",
+            "quote": "The arrangement under this Agreement is non-exclusive."
+          }
+        ],
+        "liability_cap": [
+          {
+            "doc": "C24",
+            "quote": "The liability of each party under this Agreement is unlimited, and there is no cap on the liability of either party."
+          }
+        ],
+        "termination_for_convenience": [
+          {
+            "doc": "C24",
+            "quote": "The Company may terminate this Agreement for convenience at any time by giving the Licensor not less than 60 days' written notice."
+          },
+          {
+            "doc": "C24",
+            "quote": "The Licensor has no right to terminate this Agreement for convenience."
+          }
+        ]
+      }
+    },
+    "C25": {
+      "file": "C25_SaaS-Subscription-Agreement-between-Brindlecote-Automation-L.pdf",
+      "format": "pdf",
+      "counterparty": "Strathaird Bearings Ltd",
+      "doc_type": "SaaS Subscription Agreement",
+      "traps": [],
+      "amended_by": [],
+      "schedule": {
+        "governing_law": "the Netherlands",
+        "change_of_control": "not_found",
+        "assignment": "consent_required",
+        "exclusivity": "not_found",
+        "liability_cap": "fees_multiple",
+        "liability_cap_text": "the Fees paid in the 24 months preceding the claim",
+        "termination_for_convenience": "target_only"
+      },
+      "base_schedule": null,
+      "red_flags": [
+        "assignment:consent_required"
+      ],
+      "evidence": {
+        "governing_law": [
+          {
+            "doc": "C25",
+            "quote": "This Agreement and any dispute or claim arising out of or in connection with it, including non-contractual disputes or claims, are governed by the law of the Netherlands."
+          }
+        ],
+        "change_of_control": [],
+        "assignment": [
+          {
+            "doc": "C25",
+            "quote": "Neither party may assign, transfer or novate this Agreement without the other party's prior written consent, such consent not to be unreasonably withheld."
+          }
+        ],
+        "exclusivity": [],
+        "liability_cap": [
+          {
+            "doc": "C25",
+            "quote": "Subject to clause 8.1, each party's total aggregate liability arising under or in connection with this Agreement, whether in contract, tort (including negligence) or otherwise, is capped at the Fees paid in the 24 months preceding the claim."
+          }
+        ],
+        "termination_for_convenience": [
+          {
+            "doc": "C25",
+            "quote": "The Company may terminate this Agreement for convenience at any time by giving the Provider not less than 60 days' written notice."
+          },
+          {
+            "doc": "C25",
+            "quote": "The Provider has no right to terminate this Agreement for convenience."
+          }
+        ]
+      }
+    },
+    "C26": {
+      "file": "C26_Lease-of-Office-Premises.pdf",
+      "format": "pdf",
+      "counterparty": "Yelverton Payroll Services Ltd",
+      "doc_type": "Lease of Office Premises",
+      "traps": [],
+      "amended_by": [],
+      "schedule": {
+        "governing_law": "the State of New York",
+        "change_of_control": "termination_right",
+        "assignment": "not_found",
+        "exclusivity": "not_found",
+        "liability_cap": "fees_multiple",
+        "liability_cap_text": "the total Fees paid or payable in the 12 months preceding the event giving rise to the claim",
+        "termination_for_convenience": "either_party"
+      },
+      "base_schedule": null,
+      "red_flags": [
+        "change_of_control:termination_right"
+      ],
+      "evidence": {
+        "governing_law": [
+          {
+            "doc": "C26",
+            "quote": "This Lease and any dispute or claim arising out of or in connection with it, including non-contractual disputes or claims, are governed by the law of the State of New York."
+          }
+        ],
+        "change_of_control": [
+          {
+            "doc": "C26",
+            "quote": "Yelverton Payroll Services Ltd may terminate this agreement by written notice if Brindlecote Automation Ltd undergoes a Change of Control."
+          }
+        ],
+        "assignment": [],
+        "exclusivity": [],
+        "liability_cap": [
+          {
+            "doc": "C26",
+            "quote": "Each party's total aggregate liability is capped at the total Fees paid or payable in the 12 months preceding the event giving rise to the claim."
+          }
+        ],
+        "termination_for_convenience": [
+          {
+            "doc": "C26",
+            "quote": "Either party may terminate this Lease for convenience on 90 days' written notice."
+          }
+        ]
+      }
+    },
+    "C27": {
+      "file": "C27_Logistics-Services-Agreement-between-Brindlecote-Automation-.pdf",
+      "format": "pdf",
+      "counterparty": "Moorcroft Fasteners Ltd",
+      "doc_type": "Logistics Services Agreement",
+      "traps": [],
+      "amended_by": [],
+      "schedule": {
+        "governing_law": "Ireland",
+        "change_of_control": "not_found",
+        "assignment": "consent_required",
+        "exclusivity": "not_found",
+        "liability_cap": "fees_multiple",
+        "liability_cap_text": "the total Fees paid or payable in the 12 months preceding the event giving rise to the claim",
+        "termination_for_convenience": "either_party"
+      },
+      "base_schedule": null,
+      "red_flags": [
+        "assignment:consent_required"
+      ],
+      "evidence": {
+        "governing_law": [
+          {
+            "doc": "C27",
+            "quote": "This Agreement is governed by the law of Ireland."
+          }
+        ],
+        "change_of_control": [],
+        "assignment": [
+          {
+            "doc": "C27",
+            "quote": "Neither party may assign, transfer or novate this Agreement without the other party's prior written consent, such consent not to be unreasonably withheld."
+          }
+        ],
+        "exclusivity": [],
+        "liability_cap": [
+          {
+            "doc": "C27",
+            "quote": "Subject to clause 9.1, each party's total aggregate liability to the other under or in connection with this Agreement, whether in contract, tort (including negligence), breach of statutory duty or otherwise, is capped at the total Fees paid or payable in the 12 months preceding the event giving rise to the claim."
+          }
+        ],
+        "termination_for_convenience": [
+          {
+            "doc": "C27",
+            "quote": "Either party may terminate this Agreement for convenience on 90 days' written notice to the other party."
+          }
+        ]
+      }
+    },
+    "C28": {
+      "file": "C28_Research-and-Development-Collaboration-Agreement.pdf",
+      "format": "scan",
+      "counterparty": "Nethercott Testing Ltd",
+      "doc_type": "Research and Development Collaboration Agreement",
+      "traps": [],
+      "amended_by": [],
+      "schedule": {
+        "governing_law": "England and Wales",
+        "change_of_control": "notice_only",
+        "assignment": "consent_required",
+        "exclusivity": "not_found",
+        "liability_cap": "uncapped",
+        "liability_cap_text": "unlimited",
+        "termination_for_convenience": "not_found"
+      },
+      "base_schedule": null,
+      "red_flags": [
+        "assignment:consent_required",
+        "liability_cap:uncapped"
+      ],
+      "evidence": {
+        "governing_law": [
+          {
+            "doc": "C28",
+            "quote": "This agreement and any dispute or claim arising out of or in connection with it, including non-contractual disputes or claims, are governed by the law of England and Wales."
+          }
+        ],
+        "change_of_control": [
+          {
+            "doc": "C28",
+            "quote": "Brindlecote Automation Ltd must notify Nethercott Testing Ltd in writing within 30 days after a Change of Control."
+          },
+          {
+            "doc": "C28",
+            "quote": "No consent of the Collaborator is required for a Change of Control, and a Change of Control gives the Collaborator no right to terminate this agreement."
+          }
+        ],
+        "assignment": [
+          {
+            "doc": "C28",
+            "quote": "Neither party may assign, transfer or novate this agreement without the other party's prior written consent, such consent not to be unreasonably withheld."
+          }
+        ],
+        "exclusivity": [],
+        "liability_cap": [
+          {
+            "doc": "C28",
+            "quote": "Each party's liability under this agreement is unlimited, and no cap applies to the amount that either party may be liable to pay to the other."
+          }
+        ],
+        "termination_for_convenience": []
+      }
+    },
+    "C29": {
+      "file": "C29_Reseller-Agreement-between-Brindlecote-Automation-Ltd-and-El.pdf",
+      "format": "pdf",
+      "counterparty": "Ellesmere Talent Partners Ltd",
+      "doc_type": "Reseller Agreement",
+      "traps": [],
+      "amended_by": [
+        {
+          "id": "C29-A1",
+          "file": "C29-A1_Deed-of-Amendment-to-Reseller-Agreement-between-Brindlecote-.pdf"
+        }
+      ],
+      "schedule": {
+        "governing_law": "the State of New York",
+        "change_of_control": "not_found",
+        "assignment": "not_found",
+        "exclusivity": "non_exclusive",
+        "liability_cap": "not_found",
+        "liability_cap_text": "not_found",
+        "termination_for_convenience": "either_party"
+      },
+      "base_schedule": {
+        "governing_law": "the State of New York",
+        "change_of_control": "not_found",
+        "assignment": "not_found",
+        "exclusivity": "target_bound",
+        "liability_cap": "not_found",
+        "liability_cap_text": "not_found",
+        "termination_for_convenience": "either_party"
+      },
+      "red_flags": [],
+      "evidence": {
+        "governing_law": [
+          {
+            "doc": "C29",
+            "quote": "This Agreement and any dispute or claim arising out of or in connection with it, including non-contractual disputes, are governed by the law of the State of New York."
+          }
+        ],
+        "change_of_control": [],
+        "assignment": [],
+        "exclusivity": [
+          {
+            "doc": "C29-A1",
+            "quote": "With effect from the Amendment Date, the Exclusivity Provisions are deleted in full and the arrangement between the Parties under the Agreement is non-exclusive."
+          }
+        ],
+        "liability_cap": [],
+        "termination_for_convenience": [
+          {
+            "doc": "C29",
+            "quote": "Either party may terminate this Agreement for convenience by giving the other party not less than 90 days' written notice."
+          }
+        ]
+      }
+    },
+    "C30": {
+      "file": "C30_Maintenance-and-Support-Agreement-between-Brindlecote-Automa.docx",
+      "format": "docx",
+      "counterparty": "Kilbride Optics Ltd",
+      "doc_type": "Maintenance and Support Agreement",
+      "traps": [
+        "cross_reference"
+      ],
+      "amended_by": [],
+      "schedule": {
+        "governing_law": "not_found",
+        "change_of_control": "termination_right",
+        "assignment": "prohibited",
+        "exclusivity": "not_found",
+        "liability_cap": "fees_multiple",
+        "liability_cap_text": "150% of the Charges paid in the 12 months preceding the claim",
+        "termination_for_convenience": "counterparty_only"
+      },
+      "base_schedule": null,
+      "red_flags": [
+        "change_of_control:termination_right",
+        "assignment:prohibited",
+        "termination_for_convenience:counterparty_only"
+      ],
+      "evidence": {
+        "governing_law": [],
+        "change_of_control": [
+          {
+            "doc": "C30",
+            "quote": "\"Change of Control\" means any person, or group of persons acting in concert, acquiring control of Brindlecote Automation Ltd, where control means the power to direct its management and policies, whether through the ownership of shares, by contract or otherwise."
+          },
+          {
+            "doc": "C30",
+            "quote": "Kilbride Optics Ltd may terminate this agreement by written notice if Brindlecote Automation Ltd undergoes a Change of Control."
+          }
+        ],
+        "assignment": [
+          {
+            "doc": "C30",
+            "quote": "Brindlecote Automation Ltd may not assign, transfer or novate this agreement in any circumstances."
+          }
+        ],
+        "exclusivity": [],
+        "liability_cap": [
+          {
+            "doc": "C30",
+            "quote": "Subject to clause 11.1, each party's total aggregate liability is capped at 150% of the Charges paid in the 12 months preceding the claim."
+          }
+        ],
+        "termination_for_convenience": [
+          {
+            "doc": "C30",
+            "quote": "Kilbride Optics Ltd may terminate this agreement for convenience by giving not less than 60 days' written notice to Brindlecote Automation Ltd."
+          },
+          {
+            "doc": "C30",
+            "quote": "Brindlecote Automation Ltd has no right to terminate this agreement for convenience."
+          }
+        ]
+      }
+    },
+    "C31": {
+      "file": "C31_Master-Services-Agreement-between-Brindlecote-Automation-Ltd.pdf",
+      "format": "pdf",
+      "counterparty": "Wrexley Cable Ltd",
+      "doc_type": "Master Services Agreement",
+      "traps": [],
+      "amended_by": [
+        {
+          "id": "C31-A1",
+          "file": "C31-A1_Deed-of-Amendment-to-Master-Services-Agreement.pdf"
+        }
+      ],
+      "schedule": {
+        "governing_law": "Scotland",
+        "change_of_control": "consent_required",
+        "assignment": "consent_required",
+        "exclusivity": "not_found",
+        "liability_cap": "fixed_amount",
+        "liability_cap_text": "£4,000,000",
+        "termination_for_convenience": "not_found"
+      },
+      "base_schedule": {
+        "governing_law": "Scotland",
+        "change_of_control": "consent_required",
+        "assignment": "consent_required",
+        "exclusivity": "not_found",
+        "liability_cap": "fixed_amount",
+        "liability_cap_text": "£500,000",
+        "termination_for_convenience": "not_found"
+      },
+      "red_flags": [
+        "change_of_control:consent_required",
+        "assignment:consent_required"
+      ],
+      "evidence": {
+        "governing_law": [
+          {
+            "doc": "C31",
+            "quote": "This Agreement and any dispute or claim arising out of or in connection with it or its subject matter are governed by the law of Scotland."
+          }
+        ],
+        "change_of_control": [
+          {
+            "doc": "C31",
+            "quote": "Brindlecote Automation Ltd must obtain the prior written consent of Wrexley Cable Ltd before undergoing a Change of Control."
+          },
+          {
+            "doc": "C31",
+            "quote": "Proceeding with a Change of Control without that consent is a material breach of this Agreement."
+          }
+        ],
+        "assignment": [
+          {
+            "doc": "C31",
+            "quote": "Neither party may assign, transfer or novate this Agreement without the prior written consent of the other party, such consent not to be unreasonably withheld."
+          }
+        ],
+        "exclusivity": [],
+        "liability_cap": [
+          {
+            "doc": "C31-A1",
+            "quote": "With effect from the Effective Date, the Liability Clause is deleted in its entirety and replaced with the following: \"Subject to any liability which cannot lawfully be limited or excluded, each party's total aggregate liability to the other party arising under or in connection with this Agreement, whether in contract, tort (including negligence), breach of statutory duty or otherwise, shall not exceed £4,000,000.\""
+          }
+        ],
+        "termination_for_convenience": []
+      }
+    },
+    "C32": {
+      "file": "C32_Supply-Agreement-between-Brindlecote-Automation-Ltd-and-Ardl.docx",
+      "format": "docx",
+      "counterparty": "Ardleigh Facilities Ltd",
+      "doc_type": "Supply Agreement",
+      "traps": [],
+      "amended_by": [],
+      "schedule": {
+        "governing_law": "England and Wales",
+        "change_of_control": "termination_right",
+        "assignment": "consent_required",
+        "exclusivity": "counterparty_bound",
+        "liability_cap": "fixed_amount",
+        "liability_cap_text": "£1,000,000",
+        "termination_for_convenience": "not_found"
+      },
+      "base_schedule": null,
+      "red_flags": [
+        "change_of_control:termination_right",
+        "assignment:consent_required"
+      ],
+      "evidence": {
+        "governing_law": [
+          {
+            "doc": "C32",
+            "quote": "This Agreement and any dispute or claim arising out of or in connection with it shall be governed by and construed in accordance with the law of England and Wales."
+          }
+        ],
+        "change_of_control": [
+          {
+            "doc": "C32",
+            "quote": "The Supplier may terminate this Agreement by written notice to the Company if the Company undergoes a Change of Control."
+          }
+        ],
+        "assignment": [
+          {
+            "doc": "C32",
+            "quote": "Neither party may assign, transfer or novate this Agreement without the prior written consent of the other party, such consent not to be unreasonably withheld."
+          }
+        ],
+        "exclusivity": [
+          {
+            "doc": "C32",
+            "quote": "During the Term the Supplier shall not deal in Equivalent Products or Services with any person other than the Company in the Territory."
+          }
+        ],
+        "liability_cap": [
+          {
+            "doc": "C32",
+            "quote": "Subject to clause 11.1, each party's total aggregate liability arising under or in connection with this Agreement, whether in contract, tort (including negligence), breach of statutory duty or otherwise, shall be limited to £1,000,000."
+          }
+        ],
+        "termination_for_convenience": []
+      }
+    },
+    "C33": {
+      "file": "C33_Distribution-Agreement-between-Brindlecote-Automation-Ltd-an.pdf",
+      "format": "pdf",
+      "counterparty": "Pondhurst Security Ltd",
+      "doc_type": "Distribution Agreement",
+      "traps": [
+        "cross_reference"
+      ],
+      "amended_by": [],
+      "schedule": {
+        "governing_law": "the State of New York",
+        "change_of_control": "termination_right",
+        "assignment": "prohibited",
+        "exclusivity": "counterparty_bound",
+        "liability_cap": "uncapped",
+        "liability_cap_text": "unlimited",
+        "termination_for_convenience": "counterparty_only"
+      },
+      "base_schedule": null,
+      "red_flags": [
+        "change_of_control:termination_right",
+        "assignment:prohibited",
+        "liability_cap:uncapped",
+        "termination_for_convenience:counterparty_only"
+      ],
+      "evidence": {
+        "governing_law": [
+          {
+            "doc": "C33",
+            "quote": "This agreement and any dispute or claim arising out of or in connection with it, including non-contractual disputes or claims, are governed by the law of the State of New York."
+          }
+        ],
+        "change_of_control": [
+          {
+            "doc": "C33",
+            "quote": "Change of Control: the acquisition by any person, or by persons acting in concert, of more than 50 per cent of the issued voting share capital of the Company, or of the right to appoint or remove a majority of its board of directors, or of the power to direct its management and policies, whether by contract or otherwise."
+          },
+          {
+            "doc": "C33",
+            "quote": "Pondhurst Security Ltd may terminate this agreement by written notice if Brindlecote Automation Ltd undergoes a Change of Control."
+          }
+        ],
+        "assignment": [
+          {
+            "doc": "C33",
+            "quote": "Brindlecote Automation Ltd may not assign, transfer or novate this agreement in any circumstances."
+          }
+        ],
+        "exclusivity": [
+          {
+            "doc": "C33",
+            "quote": "Pondhurst Security Ltd is bound by exclusivity in favour of Brindlecote Automation Ltd: during the term Pondhurst Security Ltd must not deal in equivalent products or services with anyone else in the Territory."
+          }
+        ],
+        "liability_cap": [
+          {
+            "doc": "C33",
+            "quote": "Each party's liability under this agreement is unlimited, and there is no cap on the amount that either party may recover from the other."
+          }
+        ],
+        "termination_for_convenience": [
+          {
+            "doc": "C33",
+            "quote": "Only Pondhurst Security Ltd may terminate this agreement for convenience, by giving not less than 60 days' written notice to the Company."
+          },
+          {
+            "doc": "C33",
+            "quote": "Brindlecote Automation Ltd has no right to terminate this agreement for convenience."
+          }
+        ]
+      }
+    },
+    "C34": {
+      "file": "C34_Software-Licence-Agreement-between-Treverbyn-Metals-Ltd-and-.pdf",
+      "format": "pdf",
+      "counterparty": "Treverbyn Metals Ltd",
+      "doc_type": "Software Licence Agreement",
+      "traps": [],
+      "amended_by": [],
+      "schedule": {
+        "governing_law": "Ireland",
+        "change_of_control": "not_found",
+        "assignment": "consent_required",
+        "exclusivity": "target_bound",
+        "liability_cap": "fixed_amount",
+        "liability_cap_text": "€1,250,000",
+        "termination_for_convenience": "not_found"
+      },
+      "base_schedule": null,
+      "red_flags": [
+        "assignment:consent_required",
+        "exclusivity:target_bound"
+      ],
+      "evidence": {
+        "governing_law": [
+          {
+            "doc": "C34",
+            "quote": "This Agreement and any dispute or claim (including non-contractual disputes or claims) arising out of or in connection with it shall be governed by the law of Ireland."
+          }
+        ],
+        "change_of_control": [],
+        "assignment": [
+          {
+            "doc": "C34",
+            "quote": "Neither party may assign, transfer or novate this Agreement without the prior written consent of the other party, such consent not to be unreasonably withheld."
+          }
+        ],
+        "exclusivity": [
+          {
+            "doc": "C34",
+            "quote": "During the Term, Brindlecote Automation Ltd shall not obtain or supply Equivalent Products or Services from or to any person other than Treverbyn Metals Ltd in the Territory."
+          }
+        ],
+        "liability_cap": [
+          {
+            "doc": "C34",
+            "quote": "Subject to clause 10.1, each party's total aggregate liability to the other arising under or in connection with this Agreement, whether in contract, tort (including negligence), breach of statutory duty or otherwise, is capped at €1,250,000."
+          }
+        ],
+        "termination_for_convenience": []
+      }
+    },
+    "C35": {
+      "file": "C35_SaaS-Subscription-Agreement-between-Brindlecote-Automation-L.pdf",
+      "format": "pdf",
+      "counterparty": "Lowther Grange Properties Ltd",
+      "doc_type": "SaaS Subscription Agreement",
+      "traps": [],
+      "amended_by": [],
+      "schedule": {
+        "governing_law": "England and Wales",
+        "change_of_control": "not_found",
+        "assignment": "not_found",
+        "exclusivity": "non_exclusive",
+        "liability_cap": "fixed_amount",
+        "liability_cap_text": "£2,500,000",
+        "termination_for_convenience": "counterparty_only"
+      },
+      "base_schedule": null,
+      "red_flags": [
+        "termination_for_convenience:counterparty_only"
+      ],
+      "evidence": {
+        "governing_law": [
+          {
+            "doc": "C35",
+            "quote": "This Agreement and any dispute or claim arising out of or in connection with it shall be governed by and construed in accordance with the law of England and Wales."
+          }
+        ],
+        "change_of_control": [],
+        "assignment": [],
+        "exclusivity": [
+          {
+            "doc": "C35",
+            "quote": "This Agreement is non-exclusive and nothing in it prevents either party from entering into similar arrangements with any third party."
+          }
+        ],
+        "liability_cap": [
+          {
+            "doc": "C35",
+            "quote": "Subject to clause 8.1, each party's total aggregate liability to the other party arising under or in connection with this Agreement, whether in contract, tort (including negligence), breach of statutory duty or otherwise, shall not exceed £2,500,000."
+          }
+        ],
+        "termination_for_convenience": [
+          {
+            "doc": "C35",
+            "quote": "Lowther Grange Properties Ltd may terminate this Agreement for convenience at any time by giving not less than 60 days' written notice to Brindlecote Automation Ltd."
+          },
+          {
+            "doc": "C35",
+            "quote": "Brindlecote Automation Ltd has no right to terminate this Agreement for convenience."
+          }
+        ]
+      }
+    },
+    "C36": {
+      "file": "C36_Lease-of-Office-Premises.docx",
+      "format": "docx",
+      "counterparty": "Bramcote Freightlines Ltd",
+      "doc_type": "Lease of Office Premises",
+      "traps": [],
+      "amended_by": [],
+      "schedule": {
+        "governing_law": "the State of New York",
+        "change_of_control": "not_found",
+        "assignment": "consent_required",
+        "exclusivity": "not_found",
+        "liability_cap": "not_found",
+        "liability_cap_text": "not_found",
+        "termination_for_convenience": "not_found"
+      },
+      "base_schedule": null,
+      "red_flags": [
+        "assignment:consent_required"
+      ],
+      "evidence": {
+        "governing_law": [
+          {
+            "doc": "C36",
+            "quote": "This Lease and any dispute or claim (including non-contractual disputes or claims) arising out of or in connection with it is governed by the law of the State of New York."
+          }
+        ],
+        "change_of_control": [],
+        "assignment": [
+          {
+            "doc": "C36",
+            "quote": "Neither party may assign, transfer or novate this Lease without the other's prior written consent, such consent not to be unreasonably withheld."
+          }
+        ],
+        "exclusivity": [],
+        "liability_cap": [],
+        "termination_for_convenience": []
+      }
+    },
+    "C37": {
+      "file": "C37_Logistics-Services-Agreement-between-Brindlecote-Automation-.pdf",
+      "format": "scan",
+      "counterparty": "Hesketh Vale Chemicals Ltd",
+      "doc_type": "Logistics Services Agreement",
+      "traps": [],
+      "amended_by": [],
+      "schedule": {
+        "governing_law": "Scotland",
+        "change_of_control": "not_found",
+        "assignment": "free_to_affiliates",
+        "exclusivity": "not_found",
+        "liability_cap": "fixed_amount",
+        "liability_cap_text": "£2,500,000",
+        "termination_for_convenience": "target_only"
+      },
+      "base_schedule": null,
+      "red_flags": [],
+      "evidence": {
+        "governing_law": [
+          {
+            "doc": "C37",
+            "quote": "This Agreement and any dispute or claim arising out of or in connection with it shall be governed by and construed in accordance with the law of Scotland."
+          }
+        ],
+        "change_of_control": [],
+        "assignment": [
+          {
+            "doc": "C37",
+            "quote": "Either party may assign this Agreement to an Affiliate without the consent of the other party."
+          },
+          {
+            "doc": "C37",
+            "quote": "Any other assignment of this Agreement by either party requires the prior written consent of the other party."
+          }
+        ],
+        "exclusivity": [],
+        "liability_cap": [
+          {
+            "doc": "C37",
+            "quote": "Subject to clause 11.1, each party's total aggregate liability to the other party arising under or in connection with this Agreement, whether in contract, delict (including negligence), breach of statutory duty or otherwise, shall not exceed £2,500,000."
+          }
+        ],
+        "termination_for_convenience": [
+          {
+            "doc": "C37",
+            "quote": "The Company may terminate this Agreement for convenience at any time by giving the Service Provider not less than 60 days' written notice."
+          },
+          {
+            "doc": "C37",
+            "quote": "The Service Provider has no right to terminate this Agreement for convenience."
+          }
+        ]
+      }
+    },
+    "C38": {
+      "file": "C38_Research-and-Development-Collaboration-Agreement-between-Bri.pdf",
+      "format": "pdf",
+      "counterparty": "Inglemere Tooling Ltd",
+      "doc_type": "Research and Development Collaboration Agreement",
+      "traps": [
+        "cross_reference"
+      ],
+      "amended_by": [],
+      "schedule": {
+        "governing_law": "not_found",
+        "change_of_control": "termination_right",
+        "assignment": "consent_required",
+        "exclusivity": "non_exclusive",
+        "liability_cap": "fixed_amount",
+        "liability_cap_text": "£1,000,000",
+        "termination_for_convenience": "either_party"
+      },
+      "base_schedule": null,
+      "red_flags": [
+        "change_of_control:termination_right",
+        "assignment:consent_required"
+      ],
+      "evidence": {
+        "governing_law": [],
+        "change_of_control": [
+          {
+            "doc": "C38",
+            "quote": "\"Change of Control\" means the acquisition by any person, or group of persons acting in concert, of Control of a party, where \"Control\" has the meaning given in section 1124 of the Corporation Tax Act 2010."
+          },
+          {
+            "doc": "C38",
+            "quote": "Inglemere Tooling Ltd may terminate this agreement by written notice if Brindlecote Automation Ltd undergoes a Change of Control."
+          }
+        ],
+        "assignment": [
+          {
+            "doc": "C38",
+            "quote": "Neither party may assign, transfer or novate this agreement without the other's prior written consent, such consent not to be unreasonably withheld."
+          }
+        ],
+        "exclusivity": [
+          {
+            "doc": "C38",
+            "quote": "The arrangement under this agreement is non-exclusive."
+          }
+        ],
+        "liability_cap": [
+          {
+            "doc": "C38",
+            "quote": "Subject to clause 10.1, each party's total aggregate liability under or in connection with this agreement, whether in contract, tort (including negligence) or otherwise, is capped at £1,000,000."
+          }
+        ],
+        "termination_for_convenience": [
+          {
+            "doc": "C38",
+            "quote": "Either party may terminate this agreement for convenience on 90 days' written notice to the other party."
+          }
+        ]
+      }
+    },
+    "C39": {
+      "file": "C39_Reseller-Agreement-between-Brindlecote-Automation-Ltd-and-Sa.docx",
+      "format": "docx",
+      "counterparty": "Sandleford Distribution Pty Ltd",
+      "doc_type": "Reseller Agreement",
+      "traps": [],
+      "amended_by": [],
+      "schedule": {
+        "governing_law": "England and Wales",
+        "change_of_control": "not_found",
+        "assignment": "prohibited",
+        "exclusivity": "non_exclusive",
+        "liability_cap": "fees_multiple",
+        "liability_cap_text": "the total Fees paid or payable in the 12 months preceding the event giving rise to the claim",
+        "termination_for_convenience": "counterparty_only"
+      },
+      "base_schedule": null,
+      "red_flags": [
+        "assignment:prohibited",
+        "termination_for_convenience:counterparty_only"
+      ],
+      "evidence": {
+        "governing_law": [
+          {
+            "doc": "C39",
+            "quote": "This Agreement is governed by the law of England and Wales, and any non-contractual obligations arising out of or in connection with it are governed by the same law."
+          }
+        ],
+        "change_of_control": [],
+        "assignment": [
+          {
+            "doc": "C39",
+            "quote": "Brindlecote Automation Ltd may not assign, transfer or novate this Agreement in any circumstances."
+          }
+        ],
+        "exclusivity": [
+          {
+            "doc": "C39",
+            "quote": "The arrangement under this Agreement is non-exclusive."
+          }
+        ],
+        "liability_cap": [
+          {
+            "doc": "C39",
+            "quote": "Each party's total aggregate liability is capped at the total Fees paid or payable in the 12 months preceding the event giving rise to the claim."
+          }
+        ],
+        "termination_for_convenience": [
+          {
+            "doc": "C39",
+            "quote": "Sandleford Distribution Pty Ltd may terminate this Agreement for convenience by giving not less than 60 days' written notice to Brindlecote Automation Ltd."
+          },
+          {
+            "doc": "C39",
+            "quote": "Brindlecote Automation Ltd has no right to terminate this Agreement for convenience."
+          }
+        ]
+      }
+    },
+    "C40": {
+      "file": "C40_Maintenance-and-Support-Agreement-between-Brindlecote-Automa.docx",
+      "format": "docx",
+      "counterparty": "Rookwith Translation Services Ltd",
+      "doc_type": "Maintenance and Support Agreement",
+      "traps": [],
+      "amended_by": [],
+      "schedule": {
+        "governing_law": "Scotland",
+        "change_of_control": "consent_required",
+        "assignment": "not_found",
+        "exclusivity": "counterparty_bound",
+        "liability_cap": "fees_multiple",
+        "liability_cap_text": "the total Fees paid or payable in the 12 months preceding the event giving rise to the claim",
+        "termination_for_convenience": "not_found"
+      },
+      "base_schedule": null,
+      "red_flags": [
+        "change_of_control:consent_required"
+      ],
+      "evidence": {
+        "governing_law": [
+          {
+            "doc": "C40",
+            "quote": "This Agreement and any dispute or claim arising out of or in connection with it or its subject matter or formation (including non-contractual disputes or claims) are governed by the law of Scotland."
+          }
+        ],
+        "change_of_control": [
+          {
+            "doc": "C40",
+            "quote": "Brindlecote Automation Ltd must obtain the prior written consent of Rookwith Translation Services Ltd before undergoing a Change of Control."
+          },
+          {
+            "doc": "C40",
+            "quote": "Brindlecote Automation Ltd undergoing a Change of Control without that consent is a material breach of this Agreement."
+          }
+        ],
+        "assignment": [],
+        "exclusivity": [
+          {
+            "doc": "C40",
+            "quote": "Rookwith Translation Services Ltd must not, during the Term, deal in Equivalent Products or Services with anyone else in the Territory."
+          }
+        ],
+        "liability_cap": [
+          {
+            "doc": "C40",
+            "quote": "Each party's total aggregate liability arising under or in connection with this Agreement shall be capped at the total Fees paid or payable in the 12 months preceding the event giving rise to the claim."
+          }
+        ],
+        "termination_for_convenience": []
+      }
+    }
+  }
+}

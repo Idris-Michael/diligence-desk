@@ -13,3 +13,5 @@ web/dist/
 .terraform/
 *.tfstate
 *.tfstate.*
+data/rejected/
+data/generate_run.out

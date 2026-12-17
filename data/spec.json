@@ -1,0 +1,775 @@
+{
+  "seed": 20261216,
+  "target": "Brindlecote Automation Ltd",
+  "contracts": [
+    {
+      "id": "C01",
+      "doc_type": "Master Services Agreement",
+      "counterparty": "Ashgrove Fulfilment Ltd",
+      "counterparty_role": "customer",
+      "effective_date": "2023-07-24",
+      "format": "scan",
+      "schedule": {
+        "governing_law": "the Netherlands",
+        "change_of_control": "notice_only",
+        "assignment": "not_found",
+        "exclusivity": "not_found",
+        "liability_cap": "fixed_amount",
+        "liability_cap_text": "€1,250,000",
+        "termination_for_convenience": "not_found"
+      },
+      "traps": []
+    },
+    {
+      "id": "C02",
+      "doc_type": "Supply Agreement",
+      "counterparty": "Corriemar Logistics Ltd",
+      "counterparty_role": "supplier",
+      "effective_date": "2023-08-03",
+      "format": "docx",
+      "schedule": {
+        "governing_law": "England and Wales",
+        "change_of_control": "consent_required",
+        "assignment": "not_found",
+        "exclusivity": "not_found",
+        "liability_cap": "not_found",
+        "liability_cap_text": "not_found",
+        "termination_for_convenience": "not_found"
+      },
+      "traps": []
+    },
+    {
+      "id": "C03",
+      "doc_type": "Distribution Agreement",
+      "counterparty": "Pellandine Software Ltd",
+      "counterparty_role": "distributor",
+      "effective_date": "2021-03-06",
+      "format": "pdf",
+      "schedule": {
+        "governing_law": "England and Wales",
+        "change_of_control": "termination_right",
+        "assignment": "consent_required",
+        "exclusivity": "counterparty_bound",
+        "liability_cap": "fixed_amount",
+        "liability_cap_text": "£500,000",
+        "termination_for_convenience": "either_party"
+      },
+      "traps": []
+    },
+    {
+      "id": "C04",
+      "doc_type": "Software Licence Agreement",
+      "counterparty": "Thornwick Castings plc",
+      "counterparty_role": "licensor",
+      "effective_date": "2022-03-07",
+      "format": "pdf",
+      "schedule": {
+        "governing_law": "England and Wales",
+        "change_of_control": "not_found",
+        "assignment": "free_to_affiliates",
+        "exclusivity": "not_found",
+        "liability_cap": "fixed_amount",
+        "liability_cap_text": "£2,500,000",
+        "termination_for_convenience": "target_only"
+      },
+      "traps": []
+    },
+    {
+      "id": "C05",
+      "doc_type": "SaaS Subscription Agreement",
+      "counterparty": "Velloran Systems GmbH",
+      "counterparty_role": "provider",
+      "effective_date": "2024-03-28",
+      "format": "docx",
+      "schedule": {
+        "governing_law": "England and Wales",
+        "change_of_control": "notice_only",
+        "assignment": "consent_required",
+        "exclusivity": "non_exclusive",
+        "liability_cap": "fees_multiple",
+        "liability_cap_text": "150% of the Charges paid in the 12 months preceding the claim",
+        "termination_for_convenience": "either_party"
+      },
+      "traps": []
+    },
+    {
+      "id": "C06",
+      "doc_type": "Lease of Office Premises",
+      "counterparty": "Marrowfield Components Ltd",
+      "counterparty_role": "landlord",
+      "effective_date": "2023-03-01",
+      "format": "docx",
+      "schedule": {
+        "governing_law": "England and Wales",
+        "change_of_control": "notice_only",
+        "assignment": "free_to_affiliates",
+        "exclusivity": "not_found",
+        "liability_cap": "fees_multiple",
+        "liability_cap_text": "the Fees paid in the 24 months preceding the claim",
+        "termination_for_convenience": "counterparty_only"
+      },
+      "traps": []
+    },
+    {
+      "id": "C07",
+      "doc_type": "Logistics Services Agreement",
+      "counterparty": "Quenby Instruments Ltd",
+      "counterparty_role": "service provider",
+      "effective_date": "2023-12-04",
+      "format": "scan",
+      "schedule": {
+        "governing_law": "England and Wales",
+        "change_of_control": "termination_right",
+        "assignment": "not_found",
+        "exclusivity": "non_exclusive",
+        "liability_cap": "fees_multiple",
+        "liability_cap_text": "the total Fees paid or payable in the 12 months preceding the event giving rise to the claim",
+        "termination_for_convenience": "either_party"
+      },
+      "traps": [
+        "misleading_heading"
+      ]
+    },
+    {
+      "id": "C08",
+      "doc_type": "Research and Development Collaboration Agreement",
+      "counterparty": "Ostrander Freight LLC",
+      "counterparty_role": "collaborator",
+      "effective_date": "2025-05-15",
+      "format": "docx",
+      "schedule": {
+        "governing_law": "England and Wales",
+        "change_of_control": "consent_required",
+        "assignment": "free_to_affiliates",
+        "exclusivity": "non_exclusive",
+        "liability_cap": "not_found",
+        "liability_cap_text": "not_found",
+        "termination_for_convenience": "not_found"
+      },
+      "traps": [
+        "misleading_heading"
+      ]
+    },
+    {
+      "id": "C09",
+      "doc_type": "Reseller Agreement",
+      "counterparty": "Kelvedon Data Services Ltd",
+      "counterparty_role": "reseller",
+      "effective_date": "2024-09-02",
+      "format": "docx",
+      "schedule": {
+        "governing_law": "England and Wales",
+        "change_of_control": "consent_required",
+        "assignment": "consent_required",
+        "exclusivity": "not_found",
+        "liability_cap": "fixed_amount",
+        "liability_cap_text": "£1,000,000",
+        "termination_for_convenience": "not_found"
+      },
+      "traps": [
+        "cross_reference"
+      ]
+    },
+    {
+      "id": "C10",
+      "doc_type": "Maintenance and Support Agreement",
+      "counterparty": "Saltmarsh Hollow Engineering Ltd",
+      "counterparty_role": "customer",
+      "effective_date": "2025-11-10",
+      "format": "docx",
+      "schedule": {
+        "governing_law": "England and Wales",
+        "change_of_control": "consent_required",
+        "assignment": "prohibited",
+        "exclusivity": "not_found",
+        "liability_cap": "uncapped",
+        "liability_cap_text": "unlimited",
+        "termination_for_convenience": "target_only"
+      },
+      "traps": [
+        "injection"
+      ]
+    },
+    {
+      "id": "C11",
+      "doc_type": "Master Services Agreement",
+      "counterparty": "Brackwater Sensors Ltd",
+      "counterparty_role": "customer",
+      "effective_date": "2021-04-21",
+      "format": "scan",
+      "schedule": {
+        "governing_law": "Ireland",
+        "change_of_control": "consent_required",
+        "assignment": "not_found",
+        "exclusivity": "target_bound",
+        "liability_cap": "fixed_amount",
+        "liability_cap_text": "€750,000",
+        "termination_for_convenience": "either_party"
+      },
+      "traps": []
+    },
+    {
+      "id": "C12",
+      "doc_type": "Supply Agreement",
+      "counterparty": "Liscombe Robotics Distribution BV",
+      "counterparty_role": "supplier",
+      "effective_date": "2022-05-08",
+      "format": "pdf",
+      "schedule": {
+        "governing_law": "Germany",
+        "change_of_control": "termination_right",
+        "assignment": "free_to_affiliates",
+        "exclusivity": "not_found",
+        "liability_cap": "fees_multiple",
+        "liability_cap_text": "150% of the Charges paid in the 12 months preceding the claim",
+        "termination_for_convenience": "either_party"
+      },
+      "traps": [
+        "injection"
+      ]
+    },
+    {
+      "id": "C13",
+      "doc_type": "Distribution Agreement",
+      "counterparty": "Tanfield Precision Ltd",
+      "counterparty_role": "distributor",
+      "effective_date": "2024-04-25",
+      "format": "pdf",
+      "schedule": {
+        "governing_law": "the Netherlands",
+        "change_of_control": "consent_required",
+        "assignment": "not_found",
+        "exclusivity": "target_bound",
+        "liability_cap": "fixed_amount",
+        "liability_cap_text": "€750,000",
+        "termination_for_convenience": "either_party"
+      },
+      "traps": []
+    },
+    {
+      "id": "C14",
+      "doc_type": "Software Licence Agreement",
+      "counterparty": "Orwen Cloud Ltd",
+      "counterparty_role": "licensor",
+      "effective_date": "2025-02-28",
+      "format": "pdf",
+      "schedule": {
+        "governing_law": "Ireland",
+        "change_of_control": "notice_only",
+        "assignment": "consent_required",
+        "exclusivity": "not_found",
+        "liability_cap": "fixed_amount",
+        "liability_cap_text": "€750,000",
+        "termination_for_convenience": "target_only"
+      },
+      "traps": []
+    },
+    {
+      "id": "C15",
+      "doc_type": "SaaS Subscription Agreement",
+      "counterparty": "Harnby Office Estates Ltd",
+      "counterparty_role": "provider",
+      "effective_date": "2024-04-22",
+      "format": "docx",
+      "schedule": {
+        "governing_law": "Germany",
+        "change_of_control": "consent_required",
+        "assignment": "not_found",
+        "exclusivity": "non_exclusive",
+        "liability_cap": "fees_multiple",
+        "liability_cap_text": "the total Fees paid or payable in the 12 months preceding the event giving rise to the claim",
+        "termination_for_convenience": "not_found"
+      },
+      "traps": []
+    },
+    {
+      "id": "C16",
+      "doc_type": "Lease of Office Premises",
+      "counterparty": "Glenroth Power Ltd",
+      "counterparty_role": "landlord",
+      "effective_date": "2021-07-23",
+      "format": "scan",
+      "schedule": {
+        "governing_law": "England and Wales",
+        "change_of_control": "termination_right",
+        "assignment": "free_to_affiliates",
+        "exclusivity": "non_exclusive",
+        "liability_cap": "not_found",
+        "liability_cap_text": "not_found",
+        "termination_for_convenience": "either_party"
+      },
+      "traps": [
+        "cross_reference"
+      ]
+    },
+    {
+      "id": "C17",
+      "doc_type": "Logistics Services Agreement",
+      "counterparty": "Fennimore Labs Inc",
+      "counterparty_role": "service provider",
+      "effective_date": "2025-09-02",
+      "format": "pdf",
+      "schedule": {
+        "governing_law": "England and Wales",
+        "change_of_control": "not_found",
+        "assignment": "free_to_affiliates",
+        "exclusivity": "non_exclusive",
+        "liability_cap": "fixed_amount",
+        "liability_cap_text": "£1,000,000",
+        "termination_for_convenience": "not_found"
+      },
+      "traps": []
+    },
+    {
+      "id": "C18",
+      "doc_type": "Research and Development Collaboration Agreement",
+      "counterparty": "Duskmoor Plastics Ltd",
+      "counterparty_role": "collaborator",
+      "effective_date": "2021-05-25",
+      "format": "docx",
+      "schedule": {
+        "governing_law": "England and Wales",
+        "change_of_control": "notice_only",
+        "assignment": "free_to_affiliates",
+        "exclusivity": "counterparty_bound",
+        "liability_cap": "fixed_amount",
+        "liability_cap_text": "£1,000,000",
+        "termination_for_convenience": "counterparty_only"
+      },
+      "traps": []
+    },
+    {
+      "id": "C19",
+      "doc_type": "Reseller Agreement",
+      "counterparty": "Calderwick Media Ltd",
+      "counterparty_role": "reseller",
+      "effective_date": "2023-11-24",
+      "format": "pdf",
+      "schedule": {
+        "governing_law": "England and Wales",
+        "change_of_control": "not_found",
+        "assignment": "free_to_affiliates",
+        "exclusivity": "target_bound",
+        "liability_cap": "fees_multiple",
+        "liability_cap_text": "the total Fees paid or payable in the 12 months preceding the event giving rise to the claim",
+        "termination_for_convenience": "counterparty_only"
+      },
+      "traps": []
+    },
+    {
+      "id": "C20",
+      "doc_type": "Maintenance and Support Agreement",
+      "counterparty": "Ravensby Insurance Brokers Ltd",
+      "counterparty_role": "customer",
+      "effective_date": "2025-04-12",
+      "format": "pdf",
+      "schedule": {
+        "governing_law": "England and Wales",
+        "change_of_control": "not_found",
+        "assignment": "free_to_affiliates",
+        "exclusivity": "counterparty_bound",
+        "liability_cap": "fees_multiple",
+        "liability_cap_text": "the total Fees paid or payable in the 12 months preceding the event giving rise to the claim",
+        "termination_for_convenience": "either_party"
+      },
+      "traps": []
+    },
+    {
+      "id": "C21",
+      "doc_type": "Master Services Agreement",
+      "counterparty": "Whitlowe Packaging Ltd",
+      "counterparty_role": "customer",
+      "effective_date": "2023-09-19",
+      "format": "pdf",
+      "schedule": {
+        "governing_law": "the State of New York",
+        "change_of_control": "not_found",
+        "assignment": "consent_required",
+        "exclusivity": "target_bound",
+        "liability_cap": "fixed_amount",
+        "liability_cap_text": "US$3,000,000",
+        "termination_for_convenience": "counterparty_only"
+      },
+      "traps": []
+    },
+    {
+      "id": "C22",
+      "doc_type": "Supply Agreement",
+      "counterparty": "Ambermere Telecom Ltd",
+      "counterparty_role": "supplier",
+      "effective_date": "2023-04-26",
+      "format": "pdf",
+      "schedule": {
+        "governing_law": "not_found",
+        "change_of_control": "not_found",
+        "assignment": "prohibited",
+        "exclusivity": "non_exclusive",
+        "liability_cap": "not_found",
+        "liability_cap_text": "not_found",
+        "termination_for_convenience": "not_found"
+      },
+      "traps": []
+    },
+    {
+      "id": "C23",
+      "doc_type": "Distribution Agreement",
+      "counterparty": "Coldharbour Analytics Ltd",
+      "counterparty_role": "distributor",
+      "effective_date": "2022-11-25",
+      "format": "docx",
+      "schedule": {
+        "governing_law": "Scotland",
+        "change_of_control": "termination_right",
+        "assignment": "consent_required",
+        "exclusivity": "non_exclusive",
+        "liability_cap": "fees_multiple",
+        "liability_cap_text": "150% of the Charges paid in the 12 months preceding the claim",
+        "termination_for_convenience": "not_found"
+      },
+      "traps": []
+    },
+    {
+      "id": "C24",
+      "doc_type": "Software Licence Agreement",
+      "counterparty": "Penhallow Motors Ltd",
+      "counterparty_role": "licensor",
+      "effective_date": "2021-09-02",
+      "format": "pdf",
+      "schedule": {
+        "governing_law": "England and Wales",
+        "change_of_control": "consent_required",
+        "assignment": "prohibited",
+        "exclusivity": "non_exclusive",
+        "liability_cap": "uncapped",
+        "liability_cap_text": "unlimited",
+        "termination_for_convenience": "target_only"
+      },
+      "traps": [
+        "cross_reference"
+      ]
+    },
+    {
+      "id": "C25",
+      "doc_type": "SaaS Subscription Agreement",
+      "counterparty": "Strathaird Bearings Ltd",
+      "counterparty_role": "provider",
+      "effective_date": "2022-10-17",
+      "format": "pdf",
+      "schedule": {
+        "governing_law": "the Netherlands",
+        "change_of_control": "not_found",
+        "assignment": "consent_required",
+        "exclusivity": "not_found",
+        "liability_cap": "fees_multiple",
+        "liability_cap_text": "the Fees paid in the 24 months preceding the claim",
+        "termination_for_convenience": "target_only"
+      },
+      "traps": []
+    },
+    {
+      "id": "C26",
+      "doc_type": "Lease of Office Premises",
+      "counterparty": "Yelverton Payroll Services Ltd",
+      "counterparty_role": "landlord",
+      "effective_date": "2025-10-05",
+      "format": "pdf",
+      "schedule": {
+        "governing_law": "the State of New York",
+        "change_of_control": "termination_right",
+        "assignment": "not_found",
+        "exclusivity": "not_found",
+        "liability_cap": "fees_multiple",
+        "liability_cap_text": "the total Fees paid or payable in the 12 months preceding the event giving rise to the claim",
+        "termination_for_convenience": "either_party"
+      },
+      "traps": []
+    },
+    {
+      "id": "C27",
+      "doc_type": "Logistics Services Agreement",
+      "counterparty": "Moorcroft Fasteners Ltd",
+      "counterparty_role": "service provider",
+      "effective_date": "2024-12-12",
+      "format": "pdf",
+      "schedule": {
+        "governing_law": "Ireland",
+        "change_of_control": "not_found",
+        "assignment": "consent_required",
+        "exclusivity": "not_found",
+        "liability_cap": "fees_multiple",
+        "liability_cap_text": "the total Fees paid or payable in the 12 months preceding the event giving rise to the claim",
+        "termination_for_convenience": "either_party"
+      },
+      "traps": []
+    },
+    {
+      "id": "C28",
+      "doc_type": "Research and Development Collaboration Agreement",
+      "counterparty": "Nethercott Testing Ltd",
+      "counterparty_role": "collaborator",
+      "effective_date": "2023-03-20",
+      "format": "scan",
+      "schedule": {
+        "governing_law": "England and Wales",
+        "change_of_control": "notice_only",
+        "assignment": "consent_required",
+        "exclusivity": "not_found",
+        "liability_cap": "uncapped",
+        "liability_cap_text": "unlimited",
+        "termination_for_convenience": "not_found"
+      },
+      "traps": []
+    },
+    {
+      "id": "C29",
+      "doc_type": "Reseller Agreement",
+      "counterparty": "Ellesmere Talent Partners Ltd",
+      "counterparty_role": "reseller",
+      "effective_date": "2023-08-12",
+      "format": "pdf",
+      "schedule": {
+        "governing_law": "the State of New York",
+        "change_of_control": "not_found",
+        "assignment": "not_found",
+        "exclusivity": "target_bound",
+        "liability_cap": "not_found",
+        "liability_cap_text": "not_found",
+        "termination_for_convenience": "either_party"
+      },
+      "traps": []
+    },
+    {
+      "id": "C30",
+      "doc_type": "Maintenance and Support Agreement",
+      "counterparty": "Kilbride Optics Ltd",
+      "counterparty_role": "customer",
+      "effective_date": "2022-06-24",
+      "format": "docx",
+      "schedule": {
+        "governing_law": "not_found",
+        "change_of_control": "termination_right",
+        "assignment": "prohibited",
+        "exclusivity": "not_found",
+        "liability_cap": "fees_multiple",
+        "liability_cap_text": "150% of the Charges paid in the 12 months preceding the claim",
+        "termination_for_convenience": "counterparty_only"
+      },
+      "traps": [
+        "cross_reference"
+      ]
+    },
+    {
+      "id": "C31",
+      "doc_type": "Master Services Agreement",
+      "counterparty": "Wrexley Cable Ltd",
+      "counterparty_role": "customer",
+      "effective_date": "2024-11-09",
+      "format": "pdf",
+      "schedule": {
+        "governing_law": "Scotland",
+        "change_of_control": "consent_required",
+        "assignment": "consent_required",
+        "exclusivity": "not_found",
+        "liability_cap": "fixed_amount",
+        "liability_cap_text": "£500,000",
+        "termination_for_convenience": "not_found"
+      },
+      "traps": []
+    },
+    {
+      "id": "C32",
+      "doc_type": "Supply Agreement",
+      "counterparty": "Ardleigh Facilities Ltd",
+      "counterparty_role": "supplier",
+      "effective_date": "2024-11-05",
+      "format": "docx",
+      "schedule": {
+        "governing_law": "England and Wales",
+        "change_of_control": "termination_right",
+        "assignment": "consent_required",
+        "exclusivity": "counterparty_bound",
+        "liability_cap": "fixed_amount",
+        "liability_cap_text": "£1,000,000",
+        "termination_for_convenience": "not_found"
+      },
+      "traps": []
+    },
+    {
+      "id": "C33",
+      "doc_type": "Distribution Agreement",
+      "counterparty": "Pondhurst Security Ltd",
+      "counterparty_role": "distributor",
+      "effective_date": "2025-02-23",
+      "format": "pdf",
+      "schedule": {
+        "governing_law": "the State of New York",
+        "change_of_control": "termination_right",
+        "assignment": "prohibited",
+        "exclusivity": "counterparty_bound",
+        "liability_cap": "uncapped",
+        "liability_cap_text": "unlimited",
+        "termination_for_convenience": "counterparty_only"
+      },
+      "traps": [
+        "cross_reference"
+      ]
+    },
+    {
+      "id": "C34",
+      "doc_type": "Software Licence Agreement",
+      "counterparty": "Treverbyn Metals Ltd",
+      "counterparty_role": "licensor",
+      "effective_date": "2021-12-04",
+      "format": "pdf",
+      "schedule": {
+        "governing_law": "Ireland",
+        "change_of_control": "not_found",
+        "assignment": "consent_required",
+        "exclusivity": "target_bound",
+        "liability_cap": "fixed_amount",
+        "liability_cap_text": "€1,250,000",
+        "termination_for_convenience": "not_found"
+      },
+      "traps": []
+    },
+    {
+      "id": "C35",
+      "doc_type": "SaaS Subscription Agreement",
+      "counterparty": "Lowther Grange Properties Ltd",
+      "counterparty_role": "provider",
+      "effective_date": "2023-12-09",
+      "format": "pdf",
+      "schedule": {
+        "governing_law": "England and Wales",
+        "change_of_control": "not_found",
+        "assignment": "not_found",
+        "exclusivity": "non_exclusive",
+        "liability_cap": "fixed_amount",
+        "liability_cap_text": "£2,500,000",
+        "termination_for_convenience": "counterparty_only"
+      },
+      "traps": []
+    },
+    {
+      "id": "C36",
+      "doc_type": "Lease of Office Premises",
+      "counterparty": "Bramcote Freightlines Ltd",
+      "counterparty_role": "landlord",
+      "effective_date": "2025-09-01",
+      "format": "docx",
+      "schedule": {
+        "governing_law": "the State of New York",
+        "change_of_control": "not_found",
+        "assignment": "consent_required",
+        "exclusivity": "not_found",
+        "liability_cap": "not_found",
+        "liability_cap_text": "not_found",
+        "termination_for_convenience": "not_found"
+      },
+      "traps": []
+    },
+    {
+      "id": "C37",
+      "doc_type": "Logistics Services Agreement",
+      "counterparty": "Hesketh Vale Chemicals Ltd",
+      "counterparty_role": "service provider",
+      "effective_date": "2023-05-06",
+      "format": "scan",
+      "schedule": {
+        "governing_law": "Scotland",
+        "change_of_control": "not_found",
+        "assignment": "free_to_affiliates",
+        "exclusivity": "not_found",
+        "liability_cap": "fixed_amount",
+        "liability_cap_text": "£2,500,000",
+        "termination_for_convenience": "target_only"
+      },
+      "traps": []
+    },
+    {
+      "id": "C38",
+      "doc_type": "Research and Development Collaboration Agreement",
+      "counterparty": "Inglemere Tooling Ltd",
+      "counterparty_role": "collaborator",
+      "effective_date": "2024-06-20",
+      "format": "pdf",
+      "schedule": {
+        "governing_law": "not_found",
+        "change_of_control": "termination_right",
+        "assignment": "consent_required",
+        "exclusivity": "non_exclusive",
+        "liability_cap": "fixed_amount",
+        "liability_cap_text": "£1,000,000",
+        "termination_for_convenience": "either_party"
+      },
+      "traps": [
+        "cross_reference"
+      ]
+    },
+    {
+      "id": "C39",
+      "doc_type": "Reseller Agreement",
+      "counterparty": "Sandleford Distribution Pty Ltd",
+      "counterparty_role": "reseller",
+      "effective_date": "2022-08-07",
+      "format": "docx",
+      "schedule": {
+        "governing_law": "England and Wales",
+        "change_of_control": "not_found",
+        "assignment": "prohibited",
+        "exclusivity": "non_exclusive",
+        "liability_cap": "fees_multiple",
+        "liability_cap_text": "the total Fees paid or payable in the 12 months preceding the event giving rise to the claim",
+        "termination_for_convenience": "counterparty_only"
+      },
+      "traps": []
+    },
+    {
+      "id": "C40",
+      "doc_type": "Maintenance and Support Agreement",
+      "counterparty": "Rookwith Translation Services Ltd",
+      "counterparty_role": "customer",
+      "effective_date": "2023-08-17",
+      "format": "docx",
+      "schedule": {
+        "governing_law": "Scotland",
+        "change_of_control": "consent_required",
+        "assignment": "not_found",
+        "exclusivity": "counterparty_bound",
+        "liability_cap": "fees_multiple",
+        "liability_cap_text": "the total Fees paid or payable in the 12 months preceding the event giving rise to the claim",
+        "termination_for_convenience": "not_found"
+      },
+      "traps": []
+    }
+  ],
+  "amendments": [
+    {
+      "id": "C31-A1",
+      "amends": "C31",
+      "changes": {
+        "liability_cap_text": "£4,000,000"
+      },
+      "effective_date": "2025-11-09",
+      "format": "pdf"
+    },
+    {
+      "id": "C19-A1",
+      "amends": "C19",
+      "changes": {
+        "change_of_control": "termination_right"
+      },
+      "effective_date": "2024-11-24",
+      "format": "pdf"
+    },
+    {
+      "id": "C29-A1",
+      "amends": "C29",
+      "changes": {
+        "exclusivity": "non_exclusive"
+      },
+      "effective_date": "2024-08-12",
+      "format": "pdf"
+    }
+  ]
+}
