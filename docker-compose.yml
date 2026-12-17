@@ -38,8 +38,17 @@ services:
       retries: 12
       start_period: 30s
 
-  api:
+  migrate:
     build: .
+    image: diligence-desk:local
+    command: ["ddesk", "migrate"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://ddesk:${POSTGRES_PASSWORD}@db:5432/ddesk
+    healthcheck: { disable: true }
+    depends_on:
+      db: { condition: service_healthy }
+
+  api:
     image: diligence-desk:local
     environment:
       DATABASE_URL: postgresql+psycopg://ddesk:${POSTGRES_PASSWORD}@db:5432/ddesk
@@ -48,7 +57,7 @@ services:
       - "host.docker.internal:host-gateway"
     ports: ["127.0.0.1:${API_PORT:-8088}:8080"]
     depends_on:
-      db: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
 
   jaeger:
     image: jaegertracing/jaeger:2.11.0

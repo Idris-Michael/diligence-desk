@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 from functools import lru_cache
+from typing import Literal
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -21,6 +23,15 @@ class Settings(BaseSettings):
 
     api_host: str = "0.0.0.0"  # noqa: S104  inside the container; compose publishes on 127.0.0.1 only
     api_port: int = 8080
+
+    # ollama: nomic-embed-text on the host. hash: word hashes for CI and smoke tests only (no meaning).
+    embed_provider: Literal["ollama", "hash"] = "ollama"
+    ollama_url: str = "http://127.0.0.1:11434"
+    embed_model: str = "nomic-embed-text"
+    embed_dim: int = 768
+
+    # Scanned pages are rendered at this many times 72 dpi before OCR (2.0 = 144 dpi).
+    ocr_scale: float = Field(default=2.0, ge=1.0, le=4.0)
 
 
 @lru_cache

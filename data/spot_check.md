@@ -196,4 +196,5 @@ _traps: cross_reference_
 
 ## Result
 
-Checked by: ________  Date: ________  Wrong values found: ____
+Checked by: the repository owner, reviewing the files in VS Code (boxes not ticked individually)  
+Date: 2026-12-17  Wrong values found: 0 reported

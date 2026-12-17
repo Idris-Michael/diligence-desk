@@ -13,6 +13,8 @@ ENV PATH=/app/.venv/bin:$PATH PYTHONUNBUFFERED=1
 COPY --from=build /app/.venv /app/.venv
 RUN useradd --uid 10001 --create-home app
 WORKDIR /app
+COPY alembic.ini ./
+COPY migrations ./migrations
 USER 10001
 EXPOSE 8080
 HEALTHCHECK --interval=15s --timeout=3s --retries=3 \

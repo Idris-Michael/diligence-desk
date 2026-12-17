@@ -15,8 +15,15 @@ Stack: Python, FastAPI, PydanticAI, Prefect, PostgreSQL + pgvector, React + Type
 cp .env.example .env            # then set POSTGRES_PASSWORD
 docker compose up -d --wait     # Postgres (pgvector), Prefect UI :4200, API :8088, Jaeger :16686
 curl http://127.0.0.1:8088/readyz
-uv sync && uv run pytest
+uv sync && uv run pytest        # needs Docker for the pgvector integration tests
+
+# Ingest the data room (Prefect flow: parse, OCR scans, chunk by clause, embed with Ollama, store)
+ollama pull nomic-embed-text
+uv run ddesk migrate
+PREFECT_API_URL=http://127.0.0.1:4200/api uv run ddesk ingest   # runs appear in the Prefect UI
 ```
+
+The data room and how its answer key was made: [data/README.md](data/README.md).
 
 All contracts and companies in this repository are fictional.
 Decision support only: a solicitor remains responsible for the advice.

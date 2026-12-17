@@ -15,3 +15,4 @@ web/dist/
 *.tfstate.*
 data/rejected/
 data/generate_run.out
+runs_*.out
