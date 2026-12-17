@@ -21,7 +21,13 @@ uv sync && uv run pytest        # needs Docker for the pgvector integration test
 ollama pull nomic-embed-text
 uv run ddesk migrate
 PREFECT_API_URL=http://127.0.0.1:4200/api uv run ddesk ingest   # runs appear in the Prefect UI
+
+# Extract the diligence schedule (PydanticAI agent on Claude via `claude -p`), then score it
+PREFECT_API_URL=http://127.0.0.1:4200/api uv run ddesk extract
+uv run ddesk eval               # exits 1 if any red flag was accepted without review
 ```
+
+Extraction so far, measured on all 40 contracts: [evals/README.md](evals/README.md).
 
 The data room and how its answer key was made: [data/README.md](data/README.md).
 

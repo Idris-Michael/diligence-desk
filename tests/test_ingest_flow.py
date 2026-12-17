@@ -3,45 +3,19 @@ file must replace its old version whole, and one bad file must be reported witho
 
 from __future__ import annotations
 
-import os
-import shutil
-from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
 from docx import Document
-from prefect.testing.utilities import prefect_test_harness
-from sqlalchemy import Engine, create_engine, text
-from testcontainers.community.postgres import PostgresContainer
+from sqlalchemy import Engine, text
 
-from diligence_desk import config, db
 from diligence_desk.embed import HashEmbedder
 from diligence_desk.flows import ingest_room
-from diligence_desk.store import migrate, vector_literal
+from diligence_desk.store import vector_literal
 
 pytestmark = pytest.mark.integration
 
 GOV = "This Agreement is governed by the law of Scotland and the courts of Scotland have exclusive jurisdiction."
-
-
-@pytest.fixture(scope="module")
-def engine() -> Iterator[Engine]:
-    if not shutil.which("docker"):
-        pytest.skip("Docker not available")
-    with PostgresContainer("pgvector/pgvector:pg18", driver="psycopg") as pg:
-        url = pg.get_connection_url()
-        os.environ.update({"DATABASE_URL": url, "EMBED_PROVIDER": "hash"})
-        config.get_settings.cache_clear()
-        db.get_engine.cache_clear()
-        eng = create_engine(url)
-        migrate(eng)
-        with prefect_test_harness():
-            yield eng
-        eng.dispose()
-    for key in ("DATABASE_URL", "EMBED_PROVIDER"):
-        os.environ.pop(key, None)
-    config.get_settings.cache_clear()
-    db.get_engine.cache_clear()
 
 
 def _docx(path: Path, *lines: str) -> None:

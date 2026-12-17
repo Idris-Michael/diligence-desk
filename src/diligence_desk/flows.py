@@ -1,9 +1,15 @@
-"""Prefect flows. `ingest_room`: parse (OCR where needed), chunk, embed, store every file in the room.
+"""Prefect flows.
+
+`ingest_room`: parse (OCR where needed), chunk, embed, store every file in the room.
 
 - Parsing is cached on (file path, SHA-256, OCR scale): an unchanged scan is never OCR'd twice.
 - Embedding retries with back-off: Ollama on a busy laptop does time out.
 - A file already stored with the same SHA-256 is skipped, so re-running is cheap and safe.
 - One bad file does not stop the room; it is reported, and the run fails at the end (fail loud).
+
+`extract_room`: run the extraction agent on every contract, four at a time, into a new extraction run.
+- Each contract is retried once (the CLI can time out) and written as soon as it finishes.
+- A failed contract is recorded on the run and fails the flow at the end; the others are kept.
 """
 
 from __future__ import annotations
@@ -13,13 +19,26 @@ from pathlib import Path
 
 from prefect import flow, get_run_logger, task
 from prefect.cache_policies import INPUTS
+from prefect.task_runners import ThreadPoolTaskRunner
 from pydantic import BaseModel, Field
+from pydantic_ai.models import Model
 
 from diligence_desk.chunk import Chunk, chunk_document, embedding_text
 from diligence_desk.config import get_settings
 from diligence_desk.db import get_engine
 from diligence_desk.embed import make_embedder
+from diligence_desk.extract import (
+    PROMPT_VERSION,
+    ContractResult,
+    Status,
+    contract_ids,
+    extract_contract,
+    load_pack,
+    make_agent,
+)
+from diligence_desk.llm import ClaudeCliModel
 from diligence_desk.parse import ParsedDoc, doc_ids, parse_file, sha256_file
+from diligence_desk.results import finish_run, save_contract, start_run
 from diligence_desk.store import current_sha, replace_document
 
 ROOM_SUFFIXES = {".pdf", ".docx"}
@@ -92,4 +111,67 @@ def ingest_room(room: str = "data/room", force: bool = False, fail_on_error: boo
     )
     if report.failed and fail_on_error:
         raise RuntimeError(f"{len(report.failed)} file(s) failed: {', '.join(report.failed)}")
+    return report
+
+
+# ── Extraction ────────────────────────────────────────────────────────────────
+
+
+class ExtractReport(BaseModel):
+    run_id: str
+    extracted: list[str] = Field(default_factory=list)
+    failed: dict[str, str] = Field(default_factory=dict)
+    needs_review: int = 0
+    fields: int = 0
+    seconds: float = 0.0
+
+
+def make_model(name: str) -> Model:
+    """The one place a model is chosen; tests replace it."""
+    return ClaudeCliModel(model=name)
+
+
+@task(name="extract-contract", retries=1, retry_delay_seconds=10)
+def extract_task(contract_id: str, model_name: str, run_id: str) -> ContractResult:
+    engine = get_engine()
+    result = extract_contract(make_agent(make_model(model_name)), load_pack(engine, contract_id))
+    save_contract(engine, run_id, result)
+    return result
+
+
+@flow(name="extract-room", task_runner=ThreadPoolTaskRunner(max_workers=4))
+def extract_room(
+    contracts: list[str] | None = None, model_name: str = "claude-sonnet-5-5", fail_on_error: bool = True
+) -> ExtractReport:
+    log = get_run_logger()
+    engine = get_engine()
+    ids = contracts or contract_ids(engine)
+    if not ids:
+        raise LookupError("no contracts in the database; run `ddesk ingest` first")
+    report = ExtractReport(run_id=start_run(engine, model_name, PROMPT_VERSION))
+    t0 = time.perf_counter()
+    futures = {cid: extract_task.submit(cid, model_name, report.run_id) for cid in ids}
+    for cid, fut in futures.items():
+        try:
+            res = fut.result()
+        except Exception as exc:  # recorded per contract, raised below
+            report.failed[cid] = f"{type(exc).__name__}: {exc}"
+            log.error("%s failed: %s", cid, report.failed[cid])
+            continue
+        report.extracted.append(cid)
+        report.fields += len(res.fields)
+        report.needs_review += sum(f.status is Status.NEEDS_REVIEW for f in res.fields)
+    finish_run(engine, report.run_id, report.failed)
+    report.seconds = round(time.perf_counter() - t0, 1)
+    log.info(
+        "run %s: %d extracted, %d failed, %d/%d fields to review, %.1fs",
+        report.run_id,
+        len(report.extracted),
+        len(report.failed),
+        report.needs_review,
+        report.fields,
+        report.seconds,
+    )
+    if report.failed and fail_on_error:
+        raise RuntimeError(f"{len(report.failed)} contract(s) failed: {', '.join(report.failed)}")
     return report
