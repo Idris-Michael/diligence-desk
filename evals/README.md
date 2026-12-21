@@ -33,11 +33,11 @@ cap type is graded, under `liability_cap`.
    before run 2.
 3. **Run-to-run variation on an amendment.** C31-A1 replaces C31's liability clause by reference. Run 2
    reported the old £500,000 cap instead of £4,000,000, but at medium confidence, so it went to review
-   and was not accepted unseen. Run 1 and a single-contract smoke run got it right. This is open, and
-   is the starting point for the v1 → v2 work in step 8.
+   and was not accepted unseen. Run 1 and a single-contract smoke run got it right. Still open: the
+   field goes to review, and a lawyer's edit corrects it on the review log.
 4. **The review queue is all correct answers.** Every field sent to review in run 1 was right: the
    confidence the model reports does not yet separate right from wrong. Run 2's one wrong field was in
-   the queue too. Shrinking the queue without letting a wrong answer through is the other step 8 target.
+   the queue too. Shrinking the queue without letting a wrong answer through is still open.
 
 ## Why fields go to review
 
