@@ -51,3 +51,36 @@ Reasons attached to fields (a field can have several), from `extractions.reasons
 | Injection reported by the model (the same two contracts) | 14 | 14 |
 | Quote read from a weak-OCR scan (C07, C11) | 12 | 12 |
 | Quote not found word for word | 0 | 0 |
+
+# Retrieval and cited QA (step 5)
+
+`ddesk retrieval-eval` asks one templated question per fact in the answer key (174 questions, each naming
+the contract type and counterparty) and checks whether a chunk holding the key's own quote is in the top 5.
+Measured 2026-12-21, nothing tuned:
+
+| Ranker | plain chunks | chunks embedded with the document title |
+|---|---|---|
+| vector (nomic-embed-text, pgvector HNSW) | 0.667 | 0.661 |
+| keyword (Postgres full text, OR query) | 0.184 | 0.259 |
+| hybrid (reciprocal rank fusion) | 0.494 | 0.454 |
+
+What this showed:
+- Hybrid lost to vector alone. The keyword ranker is weak here: questions share words such as "agreement"
+  and "termination" with most clauses, and fusion lets that noise push the right chunk down. Example: the
+  C01 liability clause is rank 1 by vector and rank 8 after fusion. `ddesk ask` therefore defaults to vector.
+- Adding the document title (both parties) to each chunk helped keyword search and did not help vector search.
+- Most vector misses land in the right contract but the wrong clause, mainly short boilerplate (governing
+  law: 20 of 36 questions; assignment: 23 of 30). Next candidates: a cross-encoder reranker over the top 30,
+  or chunk-level headings in the embedding text. Neither is measured yet.
+
+`ddesk ask` runs retrieval in code, then a PydanticAI agent writes claims that each name a passage id and a
+quote. The output validator gives the model one chance to fix a quote that is not word for word in its
+passage; after that, code drops the claim. If no claim survives, the answer is "The data room does not
+answer this."
+
+First live fault: the prompt labelled passages by source ("C32 cl. 12"), which is not unique when a clause
+has no number, so the code keyed them by chunk id. The model was never shown the id and cited the source
+label, so every claim failed the check and was dropped. That was safe (nothing uncited was shown) but useless.
+Fix: each passage carries `id="P760"` plus `source="C32 cl. 12"`, and the instructions say to cite by id.
+After the fix, all three demo questions (a cap, a cross-contract change-of-control question and an
+unanswerable one) returned only verified claims, or a refusal. This is three hand-run questions, not an eval.

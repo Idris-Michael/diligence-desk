@@ -26,6 +26,18 @@ def build_parser() -> argparse.ArgumentParser:
     ev.add_argument("--run", default="latest")
     ev.add_argument("--gold", default="data/gold.json")
     ev.add_argument("--out", default="runs", help="folder for the full JSON report")
+    ask = sub.add_parser("ask", help="answer a question from the data room, every claim cited and checked")
+    ask.add_argument("question")
+    ask.add_argument("--model", default="claude-sonnet-5-5")
+    ask.add_argument("--top", type=int, default=5)
+    sub.add_parser(
+        "reembed", help="embed every chunk with its document title in front (contextual retrieval)"
+    )
+    rev = sub.add_parser(
+        "retrieval-eval", help="hit@k for vector, keyword and hybrid search vs the answer key"
+    )
+    rev.add_argument("--gold", default="data/gold.json")
+    rev.add_argument("--k", type=int, default=5)
     return parser
 
 
@@ -60,6 +72,18 @@ def main(argv: list[str] | None = None) -> int:
         return 1 if ex.failed else 0
     if args.command == "eval":
         return run_eval(args.run, Path(args.gold), Path(args.out))
+    if args.command == "reembed":
+        from diligence_desk.config import get_settings
+        from diligence_desk.db import get_engine
+        from diligence_desk.embed import make_embedder
+        from diligence_desk.search import reembed_contextual
+
+        print(f"re-embedded {reembed_contextual(get_engine(), make_embedder(get_settings()))} chunks")
+        return 0
+    if args.command == "ask":
+        return run_ask(args.question, args.model, args.top)
+    if args.command == "retrieval-eval":
+        return run_retrieval_eval(Path(args.gold), args.k)
     return 2  # pragma: no cover  (argparse rejects unknown commands)
 
 
@@ -80,3 +104,34 @@ def run_eval(run: str, gold_path: Path, out_dir: Path) -> int:
         print(f"{k:<40} {v}")
     print(f"full report: {out}")
     return 0 if report.gate_passed else 1
+
+
+def run_ask(question: str, model: str, top: int) -> int:
+    from diligence_desk.config import get_settings
+    from diligence_desk.db import get_engine
+    from diligence_desk.embed import make_embedder
+    from diligence_desk.flows import make_model
+    from diligence_desk.qa import answer_question, make_agent
+    from diligence_desk.search import search
+
+    hits = search(get_engine(), make_embedder(get_settings()), question, limit=top)
+    result = answer_question(make_agent(make_model(model)), question, hits)
+    print(result.shown)
+    for c in result.claims:
+        print(f'  [{c.source}] "{c.quote}"  (verified word for word)')
+    for c in result.dropped:
+        print(f"  DROPPED (quote not in {c.passage}): {c.text}")
+    print("retrieved:", ", ".join(result.passages))
+    return 0
+
+
+def run_retrieval_eval(gold_path: Path, k: int) -> int:
+    from diligence_desk.config import get_settings
+    from diligence_desk.db import get_engine
+    from diligence_desk.embed import make_embedder
+    from diligence_desk.retrieval_eval import evaluate
+
+    gold = json.loads(gold_path.read_text(encoding="utf-8"))["contracts"]
+    for key, value in evaluate(get_engine(), make_embedder(get_settings()), gold, k).items():
+        print(f"{key:<24} {value}")
+    return 0
