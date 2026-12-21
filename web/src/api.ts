@@ -14,6 +14,30 @@ export interface FieldResult {
   quotes: VerifiedQuote[];
   status: Status;
   reasons: string[];
+  decision: ReviewDecision | null;
+}
+
+export type Action = "accept" | "edit" | "reject";
+
+export interface ReviewDecision {
+  seq: number;
+  ts: string;
+  action: Action;
+  final_value: string | null;
+  reviewer: string;
+  note: string;
+  hash: string;
+}
+
+export interface DecisionRequest {
+  run_id: string;
+  contract_id: string;
+  field: string;
+  action: Action;
+  seen_value: string;
+  new_value?: string;
+  reviewer: string;
+  note: string;
 }
 
 export interface Schedule {
@@ -52,3 +76,19 @@ export const ask = (question: string) =>
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ question }),
   }).then((r) => json<QAResult>(r));
+
+export const review = (body: DecisionRequest) =>
+  fetch("/api/review", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  }).then(async (r) => {
+    if (r.status === 422) {
+      const detail = ((await r.json()) as { detail: unknown }).detail;
+      throw new Error(typeof detail === "string" ? detail : "Check the form: a field is missing or too long");
+    }
+    return json<{ decision: ReviewDecision }>(r);
+  });
+
+export const verifyLog = () =>
+  fetch("/api/review/verify").then((r) => json<{ intact: boolean; message: string; entries: number }>(r));

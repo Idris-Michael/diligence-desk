@@ -18,7 +18,12 @@
    and 265/266 fields over two runs, 0 red flags auto-cleared. Click a red cell to show why it went to review.
 4. **Ask the data room.** Click the change-of-control example. Each claim shows its quote and ✓ verified;
    failed quotes get one repair attempt, then are dropped and never shown.
-5. **What broke, and what I'd do next** (the screening question):
+5. **Review queue (step 6).** Open C31 "Cap as written": the log shows it was edited from £500,000 to
+   £4,000,000 (C31-A1 cl. 2.1). The verified quote supports the OLD value: "verified" means the quote is real,
+   not that it is current, which is why amendments go to a lawyer. Try "Save edit" with no reason to show the
+   refusal. The header shows the hash chain recomputed on load (`uv run ddesk verify-log` does the same).
+   The table refuses UPDATE/DELETE by trigger; tests prove the chain catches an edit made with it disabled.
+6. **What broke, and what I'd do next** (the screening question):
    - QA v1 cited the human label ("C32 cl. 12"), which isn't unique, so every claim was dropped. That was safe
      but useless. Fixed with unique passage ids.
    - Retrieval eval (174 templated questions, hit@5): vector 0.667, hybrid 0.494. Hybrid lost, so the default
@@ -31,4 +36,4 @@
 ## Say plainly
 - Synthetic data room; the contracts were drafted by a separate model run, and the answer key was written first.
 - Claude runs through `claude -p` (subscription) wrapped as a PydanticAI `Model`, not the API.
-- No auth, no deploy, no tracing on the QA path yet. Local only, not published.
+- No auth (reviewer is a typed name), no deploy, no tracing on the QA path yet. Local only, not published.

@@ -1,5 +1,15 @@
 import { useEffect, useMemo, useState } from "react";
-import { ask, getSchedule, type FieldResult, type QAResult, type Schedule } from "./api";
+import {
+  ask,
+  getSchedule,
+  review,
+  verifyLog,
+  type Action,
+  type FieldResult,
+  type QAResult,
+  type ReviewDecision,
+  type Schedule,
+} from "./api";
 
 const FIELDS: [string, string][] = [
   ["governing_law", "Governing law"],
@@ -141,15 +151,23 @@ function AskPanel() {
   );
 }
 
+function currentValue(f: FieldResult): string | null {
+  return f.decision ? f.decision.final_value : f.value;
+}
+
 function SchedulePanel() {
   const [data, setData] = useState<Schedule | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [open, setOpen] = useState<FieldResult | null>(null);
+  const [openKey, setOpenKey] = useState<string | null>(null);
   const [onlyReview, setOnlyReview] = useState(false);
+  const [chain, setChain] = useState<{ intact: boolean; message: string; entries: number } | null>(null);
 
   useEffect(() => {
     getSchedule().then(setData, (e: unknown) => setError(String(e)));
+    verifyLog().then(setChain, () => setChain(null));
   }, []);
+
+  const key = (f: FieldResult) => `${f.contract_id}.${f.field}`;
 
   const rows = useMemo(() => {
     const byContract = new Map<string, Map<string, FieldResult>>();
@@ -165,7 +183,14 @@ function SchedulePanel() {
   if (error) return <p className="error">Schedule unavailable: {error}</p>;
   if (!data) return <p className="muted">Loading schedule…</p>;
 
-  const review = data.fields.filter((f) => f.status === "needs_review").length;
+  const queue = data.fields.filter((f) => f.status === "needs_review");
+  const done = queue.filter((f) => f.decision).length;
+  const open = data.fields.find((f) => key(f) === openKey) ?? null;
+
+  function decided(f: FieldResult, decision: ReviewDecision) {
+    setData((d) => d && { ...d, fields: d.fields.map((x) => (key(x) === key(f) ? { ...x, decision } : x)) });
+    verifyLog().then(setChain, () => setChain(null));
+  }
 
   return (
     <section className="schedule" aria-labelledby="sch-h">
@@ -173,8 +198,15 @@ function SchedulePanel() {
         <h2 id="sch-h">Diligence schedule</h2>
         <p className="muted">
           Run {data.run.id} · {data.run.model} · {data.fields.length} fields ·{" "}
-          <strong className="flag">{review} sent to review</strong>
+          <strong className="flag">
+            {done} of {queue.length} reviewed
+          </strong>
         </p>
+        {chain && (
+          <p className={chain.intact ? "chain ok" : "chain bad"} title="Recomputed from the review log on load">
+            Review log: {chain.entries} {chain.entries === 1 ? "entry" : "entries"} · {chain.message}
+          </p>
+        )}
         <label className="toggle">
           <input type="checkbox" checked={onlyReview} onChange={(e) => setOnlyReview(e.target.checked)} />
           Only contracts with fields to review
@@ -196,17 +228,20 @@ function SchedulePanel() {
             {rows.map(([cid, m]) => (
               <tr key={cid}>
                 <th scope="row">{cid}</th>
-                {FIELDS.map(([key]) => {
-                  const f = m.get(key);
-                  if (!f) return <td key={key} />;
+                {FIELDS.map(([k]) => {
+                  const f = m.get(k);
+                  if (!f) return <td key={k} />;
+                  const v = currentValue(f);
+                  const cls = f.decision ? `decided ${f.decision.action}` : f.status;
                   return (
-                    <td key={key}>
+                    <td key={k}>
                       <button
-                        className={`cell ${f.status}${open === f ? " active" : ""}`}
-                        onClick={() => setOpen(open === f ? null : f)}
-                        title={f.status === "needs_review" ? "Needs review" : "Auto-approved"}
+                        className={`cell ${cls}${openKey === key(f) ? " active" : ""}`}
+                        onClick={() => setOpenKey(openKey === key(f) ? null : key(f))}
+                        title={f.decision ? `${f.decision.action}ed by ${f.decision.reviewer}` : f.status === "needs_review" ? "Needs review" : "Auto-approved"}
                       >
-                        {pretty(f.value)}
+                        {v === null ? "rejected" : pretty(v)}
+                        {f.decision && <span className="mark">{f.decision.action === "reject" ? "✗" : "✓"}</span>}
                       </button>
                     </td>
                   );
@@ -216,12 +251,25 @@ function SchedulePanel() {
           </tbody>
         </table>
       </div>
-      {open && <Evidence f={open} onClose={() => setOpen(null)} />}
+      {open && (
+        <Evidence key={key(open)} f={open} runId={data.run.id} onClose={() => setOpenKey(null)} onDecided={decided} />
+      )}
     </section>
   );
 }
 
-function Evidence({ f, onClose }: { f: FieldResult; onClose: () => void }) {
+function Evidence({
+  f,
+  runId,
+  onClose,
+  onDecided,
+}: {
+  f: FieldResult;
+  runId: string;
+  onClose: () => void;
+  onDecided: (f: FieldResult, d: ReviewDecision) => void;
+}) {
+  const current = currentValue(f);
   return (
     <aside className="evidence" aria-label="Evidence">
       <div className="ev-head">
@@ -233,7 +281,8 @@ function Evidence({ f, onClose }: { f: FieldResult; onClose: () => void }) {
         </button>
       </div>
       <p className="ev-value">
-        {pretty(f.value)} <span className="muted">· confidence {f.confidence}</span>
+        {current === null ? "Rejected" : pretty(current)}{" "}
+        <span className="muted">· extracted “{pretty(f.value)}”, confidence {f.confidence}</span>
       </p>
       {f.reasons.length > 0 ? (
         <ul className="reasons">
@@ -251,6 +300,90 @@ function Evidence({ f, onClose }: { f: FieldResult; onClose: () => void }) {
         </blockquote>
       ))}
       {f.quotes.length === 0 && <p className="muted">No quote: the contract is silent on this.</p>}
+      {f.decision && (
+        <p className="decision">
+          {f.decision.action === "reject" ? "Rejected" : f.decision.action === "edit" ? "Edited" : "Accepted"} by{" "}
+          {f.decision.reviewer} · {new Date(f.decision.ts).toLocaleString("en-GB")}
+          {f.decision.note && <> · “{f.decision.note}”</>}
+          <span className="hash" title={f.decision.hash}>
+            #{f.decision.seq} · {f.decision.hash.slice(0, 10)}…
+          </span>
+        </p>
+      )}
+      <ReviewForm f={f} runId={runId} current={current} onDecided={onDecided} />
     </aside>
+  );
+}
+
+function ReviewForm({
+  f,
+  runId,
+  current,
+  onDecided,
+}: {
+  f: FieldResult;
+  runId: string;
+  current: string | null;
+  onDecided: (f: FieldResult, d: ReviewDecision) => void;
+}) {
+  const [reviewer, setReviewer] = useState(() => localStorage.getItem("ddesk.reviewer") ?? "");
+  const [note, setNote] = useState("");
+  const [value, setValue] = useState(current ?? "");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function submit(action: Action) {
+    setBusy(true);
+    setError(null);
+    localStorage.setItem("ddesk.reviewer", reviewer);
+    try {
+      const { decision } = await review({
+        run_id: runId,
+        contract_id: f.contract_id,
+        field: f.field,
+        action,
+        seen_value: current ?? "",
+        new_value: action === "edit" ? value : undefined,
+        reviewer,
+        note,
+      });
+      onDecided(f, decision);
+      setNote("");
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <form className="review" onSubmit={(e) => e.preventDefault()} aria-label="Review decision">
+      <div className="row">
+        <label>
+          Reviewer
+          <input value={reviewer} onChange={(e) => setReviewer(e.target.value)} placeholder="your name" />
+        </label>
+        <label>
+          Value
+          <input value={value} onChange={(e) => setValue(e.target.value)} />
+        </label>
+      </div>
+      <label>
+        Reason <span className="muted">(needed to edit, reject, or accept without a verified quote)</span>
+        <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={2} />
+      </label>
+      <div className="actions">
+        <button type="button" className="accept" disabled={busy || !reviewer.trim() || current === null} onClick={() => void submit("accept")}>
+          Accept
+        </button>
+        <button type="button" className="edit" disabled={busy || !reviewer.trim()} onClick={() => void submit("edit")}>
+          Save edit
+        </button>
+        <button type="button" className="reject" disabled={busy || !reviewer.trim()} onClick={() => void submit("reject")}>
+          Reject
+        </button>
+      </div>
+      {error && <p className="error">{error}</p>}
+    </form>
   );
 }

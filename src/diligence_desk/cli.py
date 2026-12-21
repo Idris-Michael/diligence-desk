@@ -30,6 +30,7 @@ def build_parser() -> argparse.ArgumentParser:
     ask.add_argument("question")
     ask.add_argument("--model", default="claude-sonnet-5-5")
     ask.add_argument("--top", type=int, default=5)
+    sub.add_parser("verify-log", help="recompute the review log's hash chain; exits 1 if it is broken")
     sub.add_parser(
         "reembed", help="embed every chunk with its document title in front (contextual retrieval)"
     )
@@ -72,6 +73,13 @@ def main(argv: list[str] | None = None) -> int:
         return 1 if ex.failed else 0
     if args.command == "eval":
         return run_eval(args.run, Path(args.gold), Path(args.out))
+    if args.command == "verify-log":
+        from diligence_desk.db import get_engine
+        from diligence_desk.review import verify
+
+        ok, message, n = verify(get_engine())
+        print(f"{n} entries: {message}")
+        return 0 if ok else 1
     if args.command == "reembed":
         from diligence_desk.config import get_settings
         from diligence_desk.db import get_engine

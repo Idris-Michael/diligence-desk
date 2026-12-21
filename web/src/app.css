@@ -159,3 +159,33 @@ blockquote.bad { border-left-color: var(--review); background: var(--review-bg);
   .ask-form { flex-direction: column; }
   .ask-form button { padding: 12px; }
 }
+
+/* review */
+.cell.decided { border-left-color: var(--ok); background: var(--ok-bg); }
+.cell.decided.reject { border-left-color: var(--ink-2); background: #ece8de; color: var(--ink-2); text-decoration: line-through; }
+.cell .mark { margin-left: 6px; font-weight: 700; color: var(--ok); }
+.cell.decided.reject .mark { color: var(--ink-2); }
+.chain { margin: 0; font-size: 12px; padding: 2px 8px; border-radius: 2px; }
+.chain.ok { color: var(--ok); background: var(--ok-bg); }
+.chain.bad { color: #fff; background: var(--review); }
+.decision { margin: 0; font-size: 13px; color: var(--ok); }
+.hash { display: block; font: 11px ui-monospace, Consolas, monospace; color: var(--ink-2); margin-top: 2px; }
+.review { display: grid; gap: 8px; border-top: 1px solid var(--rule); padding-top: 12px; }
+.review label { display: grid; gap: 3px; font: 600 12px var(--sans); color: var(--ink-2); }
+.review .row { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; }
+.review input, .review textarea {
+  font: 14px var(--sans);
+  padding: 6px 8px;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: #fff;
+  color: var(--ink);
+  resize: vertical;
+}
+.review input:focus-visible, .review textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 0; }
+.actions { display: flex; gap: 8px; }
+.actions button { font: 600 13px var(--sans); padding: 7px 14px; border-radius: 2px; cursor: pointer; border: 1px solid var(--ink); }
+.actions .accept { background: var(--ok); border-color: var(--ok); color: #fff; }
+.actions .edit { background: var(--sheet); color: var(--ink); }
+.actions .reject { background: var(--sheet); color: var(--review); border-color: var(--review); }
+.actions button:disabled { opacity: 0.45; cursor: not-allowed; }

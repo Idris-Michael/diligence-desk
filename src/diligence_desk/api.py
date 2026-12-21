@@ -1,4 +1,5 @@
-"""HTTP API: health, the diligence schedule of an extraction run, and cited question answering."""
+"""HTTP API: health, the diligence schedule of an extraction run with lawyer decisions, the review log,
+and cited question answering."""
 
 from __future__ import annotations
 
@@ -18,11 +19,19 @@ from diligence_desk import __version__
 from diligence_desk.config import Settings, get_settings
 from diligence_desk.db import get_engine, ping
 from diligence_desk.qa import QAResult
+from diligence_desk.review import Decision
 from diligence_desk.telemetry import setup_tracing
 
 log = structlog.get_logger()
 
 Asker = Callable[[str], QAResult]
+
+
+def _decision(entry: dict[str, Any] | None) -> dict[str, Any] | None:
+    if entry is None:
+        return None
+    keys = ("seq", "ts", "action", "final_value", "reviewer", "note", "hash")
+    return {k: entry[k] for k in keys}
 
 
 class AskRequest(BaseModel):
@@ -78,12 +87,46 @@ def create_app(
             meta, fields = load_run(db(), run_id)
         except LookupError as exc:
             raise HTTPException(404, str(exc)) from exc
+        from diligence_desk.review import latest
+
+        decisions = latest(db(), run_id)
         return {
             "run": {
                 k: str(v) for k, v in meta.items() if k in ("id", "model", "prompt_version", "finished_at")
             },
-            "fields": [f.model_dump(mode="json") for f in fields],
+            "fields": [
+                {**f.model_dump(mode="json"), "decision": _decision(decisions.get((f.contract_id, f.field)))}
+                for f in fields
+            ],
         }
+
+    @app.post("/api/review")
+    def review(body: Decision) -> dict[str, Any]:
+        from diligence_desk.review import ReviewError, record
+
+        try:
+            entry = record(db(), body)
+        except ReviewError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        log.info("review", action=body.action, contract=body.contract_id, field=body.field)
+        return {"decision": _decision(entry)}
+
+    @app.get("/api/review/log")
+    def review_log(run: str | None = None) -> dict[str, Any]:
+        from diligence_desk.review import log as review_entries
+
+        return {
+            "entries": [
+                {k: str(v) if k == "seq" else v for k, v in e.items()} for e in review_entries(db(), run)
+            ]
+        }
+
+    @app.get("/api/review/verify")
+    def review_verify() -> dict[str, Any]:
+        from diligence_desk.review import verify
+
+        ok, message, n = verify(db())
+        return {"intact": ok, "message": message, "entries": n}
 
     @app.post("/api/ask")
     def ask(body: AskRequest) -> dict[str, Any]:
