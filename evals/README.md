@@ -84,3 +84,40 @@ label, so every claim failed the check and was dropped. That was safe (nothing u
 Fix: each passage carries `id="P760"` plus `source="C32 cl. 12"`, and the instructions say to cite by id.
 After the fix, all three demo questions (a cap, a cross-contract change-of-control question and an
 unanswerable one) returned only verified claims, or a refusal. This is three hand-run questions, not an eval.
+
+## Step 8: cross-contract questions (qa-v1 → qa-v2)
+
+Symptom: in the UI, "Which contracts need consent or give a termination right on a change of control?" gave
+a cited, verified answer that left out C03 and C07. Every claim it made was true, but the list was not complete.
+
+Cause: the QA agent only saw the top 5 retrieved passages. A question about the whole data room needs every
+contract, and five passages from one clause type cannot cover 43 contracts. The citation check does not catch
+this, because it verifies what was said, not what was left out.
+
+Fix (qa-v2): the agent also receives the lawyer-approved schedule rows as passages (`S1`, `S2` ...; label
+"C31 schedule: Liability cap"). Each row carries the clause quote the value came from, so the same word-for-word
+check applies. Rows with no evidence, or where the contract is silent, are left out. The answer now returns a
+`contracts` list; code keeps only contracts backed by a verified claim and reports the rest as unsupported.
+
+`ddesk qa-eval` asks 12 questions of the form "which contracts have value X for field Y" (change of control,
+assignment, exclusivity, uncapped liability, termination for convenience). The gold set is every contract the
+answer key gives that value: 98 matches in total. Same run, same model (claude-sonnet-5-5 via `claude -p`),
+measured 2026-12-21:
+
+| | v1 (top-5 passages) | v2 (+ approved schedule rows) |
+|---|---|---|
+| contracts named and supported | 24 | 72 |
+| correct | 22 | 72 |
+| recall | 0.224 | 0.735 |
+| precision | 0.917 | 1.0 |
+| claims dropped by the quote check | 0 | 0 |
+| median seconds per question | 6.4 | 7.8 |
+
+What is still missed: 26 contracts. For 25 of them the field is still pending review, so there is no approved
+row to give the model; recall rises only as lawyers clear the queue, which is the intended order. One miss had
+an approved row and the model left it out. C03 and C07 are still missed on the termination-right question
+because their change-of-control fields are pending.
+
+Caveats: the v1 column already uses the v2 output shape (a `contracts` list), so it measures retrieval alone,
+not the old prompt. Twelve questions is a small set. The questions are generated from the answer key's own
+values, so they are easier than a lawyer's free-text question.

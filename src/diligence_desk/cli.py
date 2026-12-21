@@ -30,6 +30,13 @@ def build_parser() -> argparse.ArgumentParser:
     ask.add_argument("question")
     ask.add_argument("--model", default="claude-sonnet-5-5")
     ask.add_argument("--top", type=int, default=5)
+    qe = sub.add_parser(
+        "qa-eval", help='cross-contract "which contracts" QA eval, v1 (retrieval) vs v2 (+schedule)'
+    )
+    qe.add_argument("--version", choices=["v1", "v2"], required=True)
+    qe.add_argument("--gold", default="data/gold.json")
+    qe.add_argument("--out", default="evals")
+    qe.add_argument("--model", default="claude-sonnet-5-5")
     exp = sub.add_parser("export", help="red-flag report (XLSX + DOCX) from approved fields only")
     exp.add_argument("--run", default="latest")
     exp.add_argument("--out", default="reports")
@@ -76,6 +83,13 @@ def main(argv: list[str] | None = None) -> int:
         return 1 if ex.failed else 0
     if args.command == "eval":
         return run_eval(args.run, Path(args.gold), Path(args.out))
+    if args.command == "qa-eval":
+        from diligence_desk.qa_eval import run as run_qa_eval
+
+        gold = json.loads(Path(args.gold).read_text(encoding="utf-8"))["contracts"]
+        for k, v in run_qa_eval(args.version, gold, Path(args.out), args.model).items():
+            print(f"{k:<22} {v}")
+        return 0
     if args.command == "export":
         return run_export(args.run, Path(args.out))
     if args.command == "verify-log":

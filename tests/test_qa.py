@@ -104,3 +104,44 @@ def test_fuse_rewards_agreement_between_rankers() -> None:
     fused = fuse([[a, b], [c, b]])
     assert fused[0].chunk_id == 2  # in both lists
     assert {h.chunk_id for h in fused} == {1, 2, 3}
+
+
+# ── qa-v2: schedule passages and the contracts list ──────────────────────────
+
+
+def test_named_contracts_are_kept_only_when_a_verified_claim_backs_them() -> None:
+    from diligence_desk.qa import SchedulePassage
+
+    row = SchedulePassage("S1", "C03", "C03 schedule: Change of control", "Change of control = x", COC)
+    passages = Passages((hit(11, CAP), row))
+    out = Answer(
+        answerable=True,
+        claims=[Claim(text="C03 lets the supplier terminate.", passage="S1", quote=COC)],
+        contracts=["c03", "C09", "C03"],
+    )
+    result = check_answer("q", out, passages)
+    assert result.contracts == ["C03"]  # normalised, de-duplicated
+    assert result.unsupported_contracts == ["C09"]  # named, but no verified claim behind it
+    assert result.passages == ["P11 (C07 cl. 9)"]  # schedule rows are not listed as retrieved clauses
+
+
+def test_an_amendment_counts_for_the_contract_it_amends() -> None:
+    from diligence_desk.qa import contract_of
+
+    assert contract_of(hit(1, CAP, doc="C31-A1")) == "C31"
+
+
+def test_schedule_passages_skip_rows_with_nothing_to_quote() -> None:
+    from diligence_desk.qa import schedule_passages
+    from diligence_desk.report import Approved
+
+    rows = schedule_passages(
+        [
+            Approved("C03", "change_of_control", "termination_right", "auto", f"[C03] {COC}"),
+            Approved("C04", "exclusivity", "not_found", "auto", "contract is silent"),
+        ]
+    )
+    assert [(r.key, r.contract_id, r.label) for r in rows] == [
+        ("S1", "C03", "C03 schedule: Change of control")
+    ]
+    assert "termination right" in rows[0].heading

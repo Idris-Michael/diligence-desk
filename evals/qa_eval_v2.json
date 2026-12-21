@@ -1,0 +1,344 @@
+{
+  "summary": {
+    "version": "v2",
+    "model": "claude-sonnet-5-5",
+    "run": "20261217T013853-0208e4",
+    "questions": 12,
+    "gold_contracts": 98,
+    "named_and_supported": 72,
+    "correct": 72,
+    "recall": 0.735,
+    "precision": 1.0,
+    "unsupported_dropped": 0,
+    "dropped_claims": 0,
+    "median_seconds": 7.8
+  },
+  "questions": [
+    {
+      "field": "change_of_control",
+      "value": "consent_required",
+      "question": "Which contracts need the counterparty's consent for a change of control of the target?",
+      "gold": [
+        "C02",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C13",
+        "C15",
+        "C24",
+        "C31",
+        "C40"
+      ],
+      "named": [
+        "C02",
+        "C08",
+        "C09",
+        "C10",
+        "C13",
+        "C15",
+        "C24",
+        "C31"
+      ],
+      "hit": 8,
+      "unsupported": [],
+      "dropped_claims": 0,
+      "seconds": 7.8
+    },
+    {
+      "field": "change_of_control",
+      "value": "termination_right",
+      "question": "Which contracts let the counterparty terminate on a change of control of the target?",
+      "gold": [
+        "C03",
+        "C07",
+        "C12",
+        "C16",
+        "C19",
+        "C23",
+        "C26",
+        "C30",
+        "C32",
+        "C33",
+        "C38"
+      ],
+      "named": [
+        "C12",
+        "C16",
+        "C19",
+        "C23",
+        "C26",
+        "C32",
+        "C33",
+        "C38"
+      ],
+      "hit": 8,
+      "unsupported": [],
+      "dropped_claims": 0,
+      "seconds": 9.0
+    },
+    {
+      "field": "change_of_control",
+      "value": "notice_only",
+      "question": "Which contracts only require notice of a change of control?",
+      "gold": [
+        "C01",
+        "C05",
+        "C06",
+        "C14",
+        "C18",
+        "C28"
+      ],
+      "named": [
+        "C01",
+        "C05",
+        "C06",
+        "C14",
+        "C18",
+        "C28"
+      ],
+      "hit": 6,
+      "unsupported": [],
+      "dropped_claims": 0,
+      "seconds": 7.0
+    },
+    {
+      "field": "assignment",
+      "value": "prohibited",
+      "question": "Which contracts prohibit the target from assigning the contract?",
+      "gold": [
+        "C10",
+        "C22",
+        "C24",
+        "C30",
+        "C33",
+        "C39"
+      ],
+      "named": [
+        "C24",
+        "C33",
+        "C22"
+      ],
+      "hit": 3,
+      "unsupported": [],
+      "dropped_claims": 0,
+      "seconds": 7.0
+    },
+    {
+      "field": "assignment",
+      "value": "free_to_affiliates",
+      "question": "Which contracts let the target assign freely within its group?",
+      "gold": [
+        "C04",
+        "C06",
+        "C08",
+        "C12",
+        "C16",
+        "C17",
+        "C18",
+        "C19",
+        "C20",
+        "C37"
+      ],
+      "named": [
+        "C04",
+        "C06",
+        "C08",
+        "C16",
+        "C17",
+        "C18",
+        "C19",
+        "C20",
+        "C37"
+      ],
+      "hit": 9,
+      "unsupported": [],
+      "dropped_claims": 0,
+      "seconds": 8.6
+    },
+    {
+      "field": "assignment",
+      "value": "consent_required",
+      "question": "Which contracts need the other party's consent before assignment?",
+      "gold": [
+        "C03",
+        "C05",
+        "C09",
+        "C14",
+        "C21",
+        "C23",
+        "C25",
+        "C27",
+        "C28",
+        "C31",
+        "C32",
+        "C34",
+        "C36",
+        "C38"
+      ],
+      "named": [
+        "C03",
+        "C05",
+        "C09",
+        "C14",
+        "C21",
+        "C23",
+        "C25",
+        "C27",
+        "C28",
+        "C31",
+        "C34",
+        "C36",
+        "C38"
+      ],
+      "hit": 13,
+      "unsupported": [],
+      "dropped_claims": 0,
+      "seconds": 9.5
+    },
+    {
+      "field": "exclusivity",
+      "value": "target_bound",
+      "question": "Which contracts put an exclusivity restriction on the target?",
+      "gold": [
+        "C11",
+        "C13",
+        "C19",
+        "C21",
+        "C34"
+      ],
+      "named": [
+        "C13",
+        "C19",
+        "C34"
+      ],
+      "hit": 3,
+      "unsupported": [],
+      "dropped_claims": 0,
+      "seconds": 8.0
+    },
+    {
+      "field": "exclusivity",
+      "value": "counterparty_bound",
+      "question": "Which contracts bind only the counterparty to exclusivity?",
+      "gold": [
+        "C03",
+        "C18",
+        "C20",
+        "C32",
+        "C33",
+        "C40"
+      ],
+      "named": [
+        "C18",
+        "C32",
+        "C33"
+      ],
+      "hit": 3,
+      "unsupported": [],
+      "dropped_claims": 0,
+      "seconds": 6.6
+    },
+    {
+      "field": "liability_cap",
+      "value": "uncapped",
+      "question": "Which contracts have uncapped liability?",
+      "gold": [
+        "C10",
+        "C24",
+        "C28",
+        "C33"
+      ],
+      "named": [
+        "C24",
+        "C28",
+        "C33"
+      ],
+      "hit": 3,
+      "unsupported": [],
+      "dropped_claims": 0,
+      "seconds": 5.6
+    },
+    {
+      "field": "termination_for_convenience",
+      "value": "either_party",
+      "question": "Which contracts let either party terminate for convenience?",
+      "gold": [
+        "C03",
+        "C05",
+        "C07",
+        "C11",
+        "C12",
+        "C13",
+        "C16",
+        "C20",
+        "C26",
+        "C27",
+        "C29",
+        "C38"
+      ],
+      "named": [
+        "C03",
+        "C05",
+        "C07",
+        "C13",
+        "C16",
+        "C20",
+        "C26",
+        "C27",
+        "C29",
+        "C38"
+      ],
+      "hit": 10,
+      "unsupported": [],
+      "dropped_claims": 0,
+      "seconds": 7.8
+    },
+    {
+      "field": "termination_for_convenience",
+      "value": "counterparty_only",
+      "question": "Which contracts let only the counterparty terminate for convenience?",
+      "gold": [
+        "C06",
+        "C18",
+        "C19",
+        "C21",
+        "C30",
+        "C33",
+        "C35",
+        "C39"
+      ],
+      "named": [
+        "C06",
+        "C18",
+        "C19",
+        "C33"
+      ],
+      "hit": 4,
+      "unsupported": [],
+      "dropped_claims": 0,
+      "seconds": 6.6
+    },
+    {
+      "field": "termination_for_convenience",
+      "value": "target_only",
+      "question": "Which contracts let only the target terminate for convenience?",
+      "gold": [
+        "C04",
+        "C10",
+        "C14",
+        "C24",
+        "C25",
+        "C37"
+      ],
+      "named": [
+        "C14",
+        "C24"
+      ],
+      "hit": 2,
+      "unsupported": [],
+      "dropped_claims": 0,
+      "seconds": 5.2
+    }
+  ]
+}

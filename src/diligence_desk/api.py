@@ -44,14 +44,22 @@ def default_asker(settings: Settings, engine: Engine) -> Asker:
     """Retrieve in code, then the cited QA agent. Built on first use so the API starts without the CLI."""
     from diligence_desk.embed import make_embedder
     from diligence_desk.flows import make_model
-    from diligence_desk.qa import answer_question, make_agent
+    from diligence_desk.qa import answer_question, make_agent, schedule_passages
+    from diligence_desk.report import ExportRefused, load
     from diligence_desk.search import search
 
     embedder = make_embedder(settings)
     agent = make_agent(make_model(settings.qa_model))
 
     def ask(question: str) -> QAResult:
-        return answer_question(agent, question, search(engine, embedder, question, limit=5))
+        # qa-v2: approved schedule rows let cross-contract questions see every contract, not only the top 5.
+        # Loaded per question because lawyers approve fields while the API runs.
+        try:
+            schedule = schedule_passages(load(engine).approved)
+        except ExportRefused as e:
+            log.warning("ask.schedule_skipped", reason=str(e))
+            schedule = None
+        return answer_question(agent, question, search(engine, embedder, question, limit=5), schedule)
 
     return ask
 
