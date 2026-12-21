@@ -83,9 +83,6 @@ class Hit:
         return f"{self.doc_id}{ref}"
 
 
-_COLS = "c.id, c.doc_id, c.clause_ref, c.heading, c.text, c.page_start"
-
-
 def _row(r: object, score: float) -> Hit:
     return Hit(r.id, r.doc_id, r.clause_ref, r.heading, r.text, r.page_start, score)  # type: ignore[attr-defined]
 
@@ -96,17 +93,46 @@ def or_query(question: str) -> str:
     return " | ".join(dict.fromkeys(w for w in words if w not in _STOP))
 
 
+# Fixed statements, one per mode: no SQL is built at run time, and user text only goes in bind parameters.
+# ctx = chunks embedded (or searched) with the document title, which names both parties, in front.
+_VECTOR_SQL = {
+    True: text(
+        "select c.id, c.doc_id, c.clause_ref, c.heading, c.text, c.page_start, "
+        "1 - (c.embedding_ctx <=> cast(:v as vector)) as score from chunks c "
+        "where c.embedding_ctx is not null order by c.embedding_ctx <=> cast(:v as vector) limit :n"
+    ),
+    False: text(
+        "select c.id, c.doc_id, c.clause_ref, c.heading, c.text, c.page_start, "
+        "1 - (c.embedding <=> cast(:v as vector)) as score from chunks c "
+        "where c.embedding is not null order by c.embedding <=> cast(:v as vector) limit :n"
+    ),
+}
+# Contextual keyword search ranks title + heading + clause. 970 rows, so no index is needed.
+_KEYWORD_SQL = {
+    True: text(
+        "select c.id, c.doc_id, c.clause_ref, c.heading, c.text, c.page_start, "
+        "ts_rank_cd(to_tsvector('english', d.title || ' ' || c.heading || ' ' || c.text), query) "
+        "as score from chunks c "
+        "join documents d on d.id = c.doc_id, to_tsquery('english', :q) query "
+        "where to_tsvector('english', d.title || ' ' || c.heading || ' ' || c.text) @@ query "
+        "order by score desc limit :n"
+    ),
+    False: text(
+        "select c.id, c.doc_id, c.clause_ref, c.heading, c.text, c.page_start, "
+        "ts_rank_cd(c.tsv, query) as score from chunks c "
+        "join documents d on d.id = c.doc_id, to_tsquery('english', :q) query "
+        "where c.tsv @@ query order by score desc limit :n"
+    ),
+}
+
+
 def vector_search(
     engine: Engine, embedder: Embedder, question: str, limit: int = POOL, contextual: bool = True
 ) -> list[Hit]:
-    col = "embedding_ctx" if contextual else "embedding"  # ctx = embedded with the document title in front
-    # col and vec below are fixed literals chosen in code; user text only ever goes in bind parameters.
-    sql = text(
-        f"select {_COLS}, 1 - (c.{col} <=> cast(:v as vector)) as score from chunks c "  # noqa: S608
-        f"where c.{col} is not null order by c.{col} <=> cast(:v as vector) limit :n"
-    )
     with engine.connect() as conn:
-        rows = conn.execute(sql, {"v": vector_literal(embedder.query(question)), "n": limit}).all()
+        rows = conn.execute(
+            _VECTOR_SQL[contextual], {"v": vector_literal(embedder.query(question)), "n": limit}
+        ).all()
     return [_row(r, r.score) for r in rows]
 
 
@@ -114,15 +140,8 @@ def keyword_search(engine: Engine, question: str, limit: int = POOL, contextual:
     q = or_query(question)
     if not q:
         return []
-    # Contextual: the title (which names both parties) is searched with the clause. 970 rows, so no index.
-    vec = "to_tsvector('english', d.title || ' ' || c.heading || ' ' || c.text)" if contextual else "c.tsv"
-    sql = text(
-        f"select {_COLS}, ts_rank_cd({vec}, query) as score from chunks c "  # noqa: S608
-        f"join documents d on d.id = c.doc_id, to_tsquery('english', :q) query "
-        f"where {vec} @@ query order by score desc limit :n"
-    )
     with engine.connect() as conn:
-        rows = conn.execute(sql, {"q": q, "n": limit}).all()
+        rows = conn.execute(_KEYWORD_SQL[contextual], {"q": q, "n": limit}).all()
     return [_row(r, r.score) for r in rows]
 
 
