@@ -23,6 +23,7 @@ class Settings(BaseSettings):
 
     api_host: str = "0.0.0.0"  # noqa: S104  inside the container; compose publishes on 127.0.0.1 only
     api_port: int = 8080
+    qa_model: str = "claude-sonnet-5-5"
 
     # ollama: nomic-embed-text on the host. hash: word hashes for CI and smoke tests only (no meaning).
     embed_provider: Literal["ollama", "hash"] = "ollama"

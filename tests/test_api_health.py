@@ -41,3 +41,23 @@ def test_readyz_is_503_when_database_url_is_unset(monkeypatch: pytest.MonkeyPatc
 
 def test_cli_without_a_command_prints_help_and_fails() -> None:
     assert cli_main([]) == 2
+
+
+def test_ask_returns_only_checked_claims_and_the_text_shown() -> None:
+    from diligence_desk.qa import CheckedClaim, QAResult
+
+    kept = CheckedClaim(
+        text="Capped at £2m.", passage="P11", quote="q" * 25, verified=True, source="C07 cl. 9"
+    )
+    gone = CheckedClaim(text="Invented.", passage="P12", quote="x" * 25, verified=False, source="C07 cl. 12")
+    result = QAResult("What is the cap?", True, [kept], [gone], ["P11 (C07 cl. 9)"])
+    client = TestClient(create_app(_settings(), asker=lambda q: result))
+    body = client.post("/api/ask", json={"question": "What is the cap?"}).json()
+    assert body["shown"] == "Capped at £2m."
+    assert body["claims"][0]["source"] == "C07 cl. 9"
+    assert body["dropped"][0]["verified"] is False
+
+
+def test_ask_rejects_an_empty_question() -> None:
+    client = TestClient(create_app(_settings(), asker=lambda q: pytest.fail("must not be called")))
+    assert client.post("/api/ask", json={"question": ""}).status_code == 422
