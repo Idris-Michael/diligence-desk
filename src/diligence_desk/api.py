@@ -10,7 +10,7 @@ from typing import Any
 import structlog
 import uvicorn
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, Field
 from sqlalchemy import Engine
 from sqlalchemy.exc import SQLAlchemyError
@@ -25,6 +25,8 @@ from diligence_desk.telemetry import setup_tracing
 log = structlog.get_logger()
 
 Asker = Callable[[str], QAResult]
+XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 
 
 def _decision(entry: dict[str, Any] | None) -> dict[str, Any] | None:
@@ -120,6 +122,25 @@ def create_app(
                 {k: str(v) if k == "seq" else v for k, v in e.items()} for e in review_entries(db(), run)
             ]
         }
+
+    @app.get("/api/export.{fmt}")
+    def export(fmt: str, run: str = "latest") -> Response:
+        from diligence_desk.report import ExportRefused, load, to_docx, to_xlsx
+
+        writers = {"xlsx": (to_xlsx, XLSX), "docx": (to_docx, DOCX)}
+        if fmt not in writers:
+            raise HTTPException(404, "export as .xlsx or .docx")
+        try:
+            report = load(db(), run)
+        except ExportRefused as exc:
+            raise HTTPException(409, str(exc)) from exc
+        except LookupError as exc:
+            raise HTTPException(404, str(exc)) from exc
+        write, media = writers[fmt]
+        name = f"red-flags_{report.run_id}.{fmt}"
+        return Response(
+            write(report), media_type=media, headers={"Content-Disposition": f'attachment; filename="{name}"'}
+        )
 
     @app.get("/api/review/verify")
     def review_verify() -> dict[str, Any]:

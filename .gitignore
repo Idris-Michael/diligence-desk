@@ -16,3 +16,4 @@ web/dist/
 data/rejected/
 data/generate_run.out
 runs_*.out
+reports/

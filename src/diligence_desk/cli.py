@@ -30,6 +30,9 @@ def build_parser() -> argparse.ArgumentParser:
     ask.add_argument("question")
     ask.add_argument("--model", default="claude-sonnet-5-5")
     ask.add_argument("--top", type=int, default=5)
+    exp = sub.add_parser("export", help="red-flag report (XLSX + DOCX) from approved fields only")
+    exp.add_argument("--run", default="latest")
+    exp.add_argument("--out", default="reports")
     sub.add_parser("verify-log", help="recompute the review log's hash chain; exits 1 if it is broken")
     sub.add_parser(
         "reembed", help="embed every chunk with its document title in front (contextual retrieval)"
@@ -73,6 +76,8 @@ def main(argv: list[str] | None = None) -> int:
         return 1 if ex.failed else 0
     if args.command == "eval":
         return run_eval(args.run, Path(args.gold), Path(args.out))
+    if args.command == "export":
+        return run_export(args.run, Path(args.out))
     if args.command == "verify-log":
         from diligence_desk.db import get_engine
         from diligence_desk.review import verify
@@ -142,4 +147,24 @@ def run_retrieval_eval(gold_path: Path, k: int) -> int:
     gold = json.loads(gold_path.read_text(encoding="utf-8"))["contracts"]
     for key, value in evaluate(get_engine(), make_embedder(get_settings()), gold, k).items():
         print(f"{key:<24} {value}")
+    return 0
+
+
+def run_export(run: str, out_dir: Path) -> int:
+    from diligence_desk.db import get_engine
+    from diligence_desk.report import ExportRefused, load, to_docx, to_xlsx
+
+    try:
+        report = load(get_engine(), run)
+    except ExportRefused as exc:
+        print(f"export refused: {exc}", file=sys.stderr)
+        return 1
+    out_dir.mkdir(parents=True, exist_ok=True)
+    stem = out_dir / f"red-flags_{report.run_id}"
+    stem.with_suffix(".xlsx").write_bytes(to_xlsx(report))
+    stem.with_suffix(".docx").write_bytes(to_docx(report))
+    print(
+        f"{len(report.approved)} approved fields, {len(report.flags)} red flags, "
+        f"{len(report.pending)} pending review -> {stem}.xlsx / .docx"
+    )
     return 0

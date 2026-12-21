@@ -189,3 +189,6 @@ blockquote.bad { border-left-color: var(--review); background: var(--review-bg);
 .actions .edit { background: var(--sheet); color: var(--ink); }
 .actions .reject { background: var(--sheet); color: var(--review); border-color: var(--review); }
 .actions button:disabled { opacity: 0.45; cursor: not-allowed; }
+.exports { margin: 0; font-size: 13px; }
+.exports a { color: var(--ink); font-weight: 600; }
+.exports a:hover { color: var(--review); }

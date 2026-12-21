@@ -207,6 +207,11 @@ function SchedulePanel() {
             Review log: {chain.entries} {chain.entries === 1 ? "entry" : "entries"} · {chain.message}
           </p>
         )}
+        <p className="exports">
+          Red-flag report from approved fields only:{" "}
+          <a href={`/api/export.xlsx?run=${encodeURIComponent(data.run.id)}`}>XLSX</a> ·{" "}
+          <a href={`/api/export.docx?run=${encodeURIComponent(data.run.id)}`}>DOCX</a>
+        </p>
         <label className="toggle">
           <input type="checkbox" checked={onlyReview} onChange={(e) => setOnlyReview(e.target.checked)} />
           Only contracts with fields to review

@@ -66,17 +66,20 @@ class Schedule(BaseModel):
 SCHEDULE_FIELDS: tuple[str, ...] = tuple(Schedule.model_fields)
 
 
+# Field values a buyer must act on before completion. One table, used for whole schedules and single fields.
+RED_FLAG_VALUES: dict[str, frozenset[str]] = {
+    "change_of_control": frozenset({ChangeOfControl.CONSENT_REQUIRED, ChangeOfControl.TERMINATION_RIGHT}),
+    "assignment": frozenset({Assignment.CONSENT_REQUIRED, Assignment.PROHIBITED}),
+    "exclusivity": frozenset({Exclusivity.TARGET_BOUND}),
+    "liability_cap": frozenset({LiabilityCap.UNCAPPED}),
+    "termination_for_convenience": frozenset({TerminationForConvenience.COUNTERPARTY_ONLY}),
+}
+
+
+def field_flag(field: str, value: str) -> str | None:
+    return f"{field}:{value}" if value in RED_FLAG_VALUES.get(field, ()) else None
+
+
 def red_flags(s: Schedule) -> list[str]:
     """What a buyer must act on before completion. Deterministic: the model never decides this."""
-    flags: list[str] = []
-    if s.change_of_control in (ChangeOfControl.CONSENT_REQUIRED, ChangeOfControl.TERMINATION_RIGHT):
-        flags.append(f"change_of_control:{s.change_of_control}")
-    if s.assignment in (Assignment.CONSENT_REQUIRED, Assignment.PROHIBITED):
-        flags.append(f"assignment:{s.assignment}")
-    if s.exclusivity is Exclusivity.TARGET_BOUND:
-        flags.append("exclusivity:target_bound")
-    if s.liability_cap is LiabilityCap.UNCAPPED:
-        flags.append("liability_cap:uncapped")
-    if s.termination_for_convenience is TerminationForConvenience.COUNTERPARTY_ONLY:
-        flags.append("termination_for_convenience:counterparty_only")
-    return flags
+    return [f for name in RED_FLAG_VALUES if (f := field_flag(name, str(getattr(s, name))))]
