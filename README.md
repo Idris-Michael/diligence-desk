@@ -8,7 +8,7 @@ report is built from approved fields only.
 
 Stack: Python 3.12, FastAPI, PydanticAI, Prefect, PostgreSQL + pgvector, React + TypeScript (Vite).
 
-Demo video (about 110 s): `media/diligence-desk-demo.mp4` on the portfolio site.
+Demo video (110 s): attached to the [v1.0.0 release](https://github.com/Idris-Michael/diligence-desk/releases/tag/v1.0.0).
 
 ## Measured results
 
